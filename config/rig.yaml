@@ -1,0 +1,240 @@
+# Layered rig (spec 2026-09-22-rig-cutout section 3.1). Angles: degrees, relative to the parent, positive = clockwise rotation
+# on the rig image facing RIGHT (y points down). A flipped puppet (facing left) inverts the angle sign automatically. `root_dy`: shifts the root
+# down as a fraction of the character height (sitting/lying). `weight`: a "big" bone (torso, head) attracts pixels more strongly
+# in the partition. `keys`: keyframes [phase 0-1, degrees], cosine-interpolated, periodic.
+version: 1
+fps: 25                  # character frames/second - MUST equal render.fps in style.yaml (a test guards it);
+                         # with a non-integer ratio ffmpeg holds frames at an uneven cadence and the motion looks jerky
+joint_overlap_px: 6      # dilate the mask into its neighbours, defined at a 1024 rig image (scaled to the real image)
+tween_s: 0.4             # pose change through actions
+off_canvas_frac: 0.04    # an off-screen point = +-0.04 x height beyond the edge of the CAMERA WINDOW (not the canvas).
+                         # A2 (2026-09-24): 0.1 made walk_in become visible for under 90% of the walk in the vertical format
+                         # (measured from the real config geometry - layout.column_x/height, camera.zoom_min, canvas_scale - with
+                         # the reference half_w GEOM ext=200/200, height_rig=800 shared in tests: vertical
+                         # left/right only 84.4%, horizontal left/right 88.9%). 0.04 brings EVERY format x EVERY column to
+                         # >= 92% (re-measured: vertical left/right worst 93.1%, horizontal worst 95.3%) while still being > 0, so
+                         # the character still starts COMPLETELY off-screen - PROVIDED the scene's camera is
+                         # `hold` (the window is static at zoom_min). The right criterion is always the STROKE EDGE (+- half_w),
+                         # not the centre/pivot, against the camera window - but that window is NOT fixed when the
+                         # camera is `pan_left`/`pan_right`: it also drifts by +-pan_frac*(CW-W)/2 (config/animate.yaml)
+                         # around the position here. off_canvas_frac alone is not enough for a panning scene; `motion._off_x`
+                         # adds `pan_margin` (pan amplitude x the character layer's parallax factor / 2, computed in
+                         # `puppet_render.render_scene` with `presets.pan_amplitude_px`) so the reference is always the WIDEST
+                         # window the scene still sweeps to - see D-042 (review round 2, docs/DECISIONS.md).
+move_ramp_s: 0.3         # the step cycle fades in/out when movement starts/stops
+
+shadow:                  # projected shadow under the feet - see ShadowCfg in core/config.py
+  enabled: true          # A3: when false, render_scene passes shadow=None (shadow off by config, no code change needed)
+  squash: 0.18
+  shear: 0.55
+  alpha: 0.30
+  color_index: -1
+
+bodies:
+  humanoid:
+    root: torso
+    head_bone: head
+    lean_bone: torso
+    locomotion: walk
+    height_mult: 1.0     # height / the (human) height table of animate.yaml layout
+    keypoints: [head_top, neck, shoulder_l, shoulder_r, elbow_l, elbow_r, wrist_l, wrist_r, hip, knee_l, knee_r, ankle_l, ankle_r]
+    foot_bones: [shin_near, shin_far]
+    # Measure the leg gap at the SHIN, not the thigh: a long skirt/coat almost always covers the space between the two thighs even
+    # when the shins below the hem are clearly separate (D-040 - measured on 4 real rigs). A skirt down to the ankle -> body humanoid_robe.
+    # gap_pairs (a 3px background strip) now holds only the LEG pair - it measures the SEPARATION of two limbs. The ARM/TORSO pair is measured with touch_pairs
+    # (the shared boundary after partition): the background strip gets the invariant wrong for arms because the connecting line depends on the arm angle and
+    # on whatever lies between (D-040 addendum - 4 real rigs: the grandmother failed the limb gap at 0/22/4/0 % even with the arms clearly spread).
+    gap_pairs: [[shin_near, shin_far]]
+    touch_pairs: [[forearm_near, torso], [forearm_far, torso]]
+    bones:   # _l = the side nearer the camera (3/4 pose facing right)
+      torso:          {parent: null,           from: hip,        to: neck,     z: 4, weight: 1.6}
+      head:           {parent: torso,          from: neck,       to: head_top, z: 5, weight: 1.4}
+      upper_arm_far:  {parent: torso,          from: shoulder_r, to: elbow_r,  z: 0}
+      forearm_far:    {parent: upper_arm_far,  from: elbow_r,    to: wrist_r,  z: 1}
+      thigh_far:      {parent: torso,          from: hip,        to: knee_r,   z: 2}
+      shin_far:       {parent: thigh_far,      from: knee_r,     to: ankle_r,  z: 3}
+      thigh_near:     {parent: torso,          from: hip,        to: knee_l,   z: 6}
+      shin_near:      {parent: thigh_near,     from: knee_l,     to: ankle_l,  z: 7}
+      upper_arm_near: {parent: torso,          from: shoulder_l, to: elbow_l,  z: 8}
+      forearm_near:   {parent: upper_arm_near, from: elbow_l,    to: wrist_l,  z: 9}
+    poses:
+      standing:  {angles: {}}
+      walking:   {angles: {}}
+      sitting:   {angles: {thigh_near: -80, thigh_far: -80, shin_near: 85, shin_far: 85}, root_dy: 0.30}
+      pointing:  {angles: {upper_arm_near: -70, forearm_near: -20}}
+      surprised: {angles: {upper_arm_near: -120, upper_arm_far: -110, torso: -6, head: -8}}
+      leaning:   {angles: {torso: 12, head: -6}}
+      lying:     {angles: {torso: 90, head: 0, thigh_near: 10, thigh_far: 10}, root_dy: 0.55}
+    cycles:
+      walk:
+        cycle_s: 0.7
+        stride_frac: 0.45      # distance of one cycle / character height
+        keys:
+          thigh_near:     [[0, 25], [0.5, -25], [1, 25]]
+          thigh_far:      [[0, -25], [0.5, 25], [1, -25]]
+          shin_near:      [[0, 0], [0.25, 0], [0.5, 0], [0.75, 35], [1, 0]]
+          shin_far:       [[0, 0], [0.25, 35], [0.5, 0], [0.75, 0], [1, 0]]
+          upper_arm_near: [[0, -20], [0.5, 20], [1, -20]]
+          upper_arm_far:  [[0, 20], [0.5, -20], [1, 20]]
+    layers:
+      breath: {scale_y: 0.015, head_deg: 2, period_s: 3.0}
+      idle:   {sway_deg: 2.0, sway_period_s: 5.0, arm_bones: [upper_arm_near, upper_arm_far], arm_deg: 3.0, arm_period_s: 6.5, head_turn_deg: 4.0, head_turn_period_s: 9.0}
+      talk:
+        gestures:
+          - {rise_s: 0.3,  angles: {upper_arm_near: -45, forearm_near: -30}}
+          - {rise_s: 0.25, angles: {upper_arm_near: -30, forearm_near: -60}}
+          - {rise_s: 0.35, angles: {upper_arm_far: -40, forearm_far: -35}}
+        head_nod_deg: 5
+        torso_lean_deg: 3
+      listen: {head_deg: 6}
+      shake:  {amp_frac: 0.01, dur_s: 0.5, rate_hz: 5}   # < rig fps/2 (12.5 Hz at 25 fps) - avoids aliasing/always being 0
+      hop:    {amp_frac: 0.05, period_s: 1.0}
+      lean:   {deg: 4, period_s: 4.0}
+
+  # A character wearing a skirt/coat down to the ankles: the lower body is ONE swaying `skirt` piece, with no thigh/shin rig
+  # (legs do not exist as parts in the picture - D-040). The arm/head bones are copied verbatim from humanoid so that
+  # `layers.talk.gestures` and `motion.py` run identically.
+  humanoid_robe:
+    root: torso
+    head_bone: head
+    lean_bone: torso
+    locomotion: walk
+    height_mult: 1.0
+    keypoints: [head_top, neck, shoulder_l, shoulder_r, elbow_l, elbow_r, wrist_l, wrist_r, hip, hem, foot_near, foot_far]
+    foot_bones: [foot_near, foot_far]
+    gap_pairs: []   # legs are not measured: the skirt is one piece and the two legs cannot be separated; arm/torso is measured with touch_pairs
+    touch_pairs: [[forearm_near, torso], [forearm_far, torso]]
+    bones:   # _l = the side nearer the camera (3/4 pose facing right)
+      torso:          {parent: null,           from: hip,        to: neck,     z: 4, weight: 1.6}
+      head:           {parent: torso,          from: neck,       to: head_top, z: 5, weight: 1.4}
+      upper_arm_far:  {parent: torso,          from: shoulder_r, to: elbow_r,  z: 0}
+      forearm_far:    {parent: upper_arm_far,  from: elbow_r,    to: wrist_r,  z: 1}
+      skirt:          {parent: torso,          from: hip,        to: hem,      z: 2, weight: 1.5}
+      foot_far:       {parent: skirt,          from: hem,        to: foot_far, z: 3}
+      foot_near:      {parent: skirt,          from: hem,        to: foot_near, z: 6}
+      upper_arm_near: {parent: torso,          from: shoulder_l, to: elbow_l,  z: 8}
+      forearm_near:   {parent: upper_arm_near, from: elbow_l,    to: wrist_l,  z: 9}
+    poses:
+      standing:  {angles: {}}
+      walking:   {angles: {}}
+      sitting:   {angles: {skirt: -12}, root_dy: 0.30}    # the skirt folds slightly forward, the root drops as for humanoid
+      pointing:  {angles: {upper_arm_near: -70, forearm_near: -20}}
+      surprised: {angles: {upper_arm_near: -120, upper_arm_far: -110, torso: -6, head: -8}}
+      leaning:   {angles: {torso: 12, head: -6}}
+      lying:     {angles: {torso: 90, head: 0, skirt: 10}, root_dy: 0.55}
+    cycles:
+      walk:
+        cycle_s: 0.7
+        stride_frac: 0.45
+        keys:
+          skirt:          [[0, 6], [0.5, -6], [1, 6]]
+          foot_near:      [[0, 12], [0.5, -12], [1, 12]]
+          foot_far:       [[0, -12], [0.5, 12], [1, -12]]
+          upper_arm_near: [[0, -20], [0.5, 20], [1, -20]]
+          upper_arm_far:  [[0, 20], [0.5, -20], [1, 20]]
+    layers:    # copied from humanoid
+      breath: {scale_y: 0.015, head_deg: 2, period_s: 3.0}
+      idle:   {sway_deg: 2.0, sway_period_s: 5.0, arm_bones: [upper_arm_near, upper_arm_far], arm_deg: 3.0, arm_period_s: 6.5, head_turn_deg: 4.0, head_turn_period_s: 9.0}
+      talk:
+        gestures:
+          - {rise_s: 0.3,  angles: {upper_arm_near: -45, forearm_near: -30}}
+          - {rise_s: 0.25, angles: {upper_arm_near: -30, forearm_near: -60}}
+          - {rise_s: 0.35, angles: {upper_arm_far: -40, forearm_far: -35}}
+        head_nod_deg: 5
+        torso_lean_deg: 3
+      listen: {head_deg: 6}
+      shake:  {amp_frac: 0.01, dur_s: 0.5, rate_hz: 5}
+      hop:    {amp_frac: 0.05, period_s: 1.0}
+      lean:   {deg: 4, period_s: 4.0}
+
+  quadruped:
+    root: body
+    head_bone: head
+    lean_bone: body
+    locomotion: trot
+    height_mult: 0.55    # a wolf/fox on four legs: ~55 % of the height of a human at the same depth (the rig is horizontal, so twice as wide)
+    keypoints: [nose, nape, shoulder, hip, tail_root, tail_tip, front_near_root, front_near_foot, front_far_root, front_far_foot, back_near_root, back_near_foot, back_far_root, back_far_foot]
+    foot_bones: [front_near, front_far, back_near, back_far]
+    gap_pairs: [[front_near, back_near]]
+    touch_pairs: [[front_near, body]]
+    bones:
+      body:       {parent: null, from: shoulder,        to: hip,             z: 3, weight: 1.8}
+      head:       {parent: body, from: nape,            to: nose,            z: 4, weight: 1.4}
+      tail:       {parent: body, from: tail_root,       to: tail_tip,        z: 2}
+      front_far:  {parent: body, from: front_far_root,  to: front_far_foot,  z: 0}
+      back_far:   {parent: body, from: back_far_root,   to: back_far_foot,   z: 1}
+      front_near: {parent: body, from: front_near_root, to: front_near_foot, z: 5}
+      back_near:  {parent: body, from: back_near_root,  to: back_near_foot,  z: 6}
+    poses:
+      standing:  {angles: {}}
+      walking:   {angles: {}}
+      sitting:   {angles: {back_near: -45, back_far: -45, body: -18, head: 10}, root_dy: 0.12}
+      pointing:  {angles: {front_near: -60, head: -5}}
+      surprised: {angles: {body: -8, head: -15, front_near: -30}}
+      leaning:   {angles: {body: 8, head: 12}}
+      lying:     {angles: {front_near: 70, front_far: 70, back_near: -70, back_far: -70, head: 20}, root_dy: 0.30}
+    cycles:
+      trot:
+        cycle_s: 0.5
+        stride_frac: 0.6
+        keys:
+          front_near: [[0, 20], [0.5, -20], [1, 20]]
+          back_far:   [[0, 20], [0.5, -20], [1, 20]]
+          front_far:  [[0, -20], [0.5, 20], [1, -20]]
+          back_near:  [[0, -20], [0.5, 20], [1, -20]]
+          tail:       [[0, -8], [0.5, 8], [1, -8]]
+    layers:
+      breath: {scale_y: 0.012, head_deg: 2, period_s: 2.6}
+      idle:   {sway_deg: 1.5, sway_period_s: 5.5, arm_bones: [tail], arm_deg: 5.0, arm_period_s: 4.5, head_turn_deg: 3.0, head_turn_period_s: 8.0}
+      talk:
+        gestures:
+          - {rise_s: 0.3, angles: {head: -8}}
+          - {rise_s: 0.3, angles: {front_near: -35}}
+          - {rise_s: 0.25, angles: {head: 6, tail: -15}}
+        head_nod_deg: 4
+        torso_lean_deg: 2
+      listen: {head_deg: 5}
+      shake:  {amp_frac: 0.01, dur_s: 0.5, rate_hz: 5}
+      hop:    {amp_frac: 0.05, period_s: 1.0}
+      lean:   {deg: 3, period_s: 4.0}
+
+  bird:
+    root: body
+    head_bone: head
+    lean_bone: body
+    locomotion: flap
+    height_mult: 0.25    # a small bird: 25 % of human height
+    keypoints: [beak, nape, body_center, wing_root, wing_tip, tail_root, tail_tip, feet]
+    foot_bones: [legs]
+    gap_pairs: []
+    touch_pairs: [[wing, body]]
+    bones:
+      body: {parent: null, from: body_center, to: nape,     z: 2, weight: 1.8}
+      head: {parent: body, from: nape,        to: beak,     z: 3, weight: 1.3}
+      wing: {parent: body, from: wing_root,   to: wing_tip, z: 4}
+      tail: {parent: body, from: tail_root,   to: tail_tip, z: 0}
+      legs: {parent: body, from: body_center, to: feet,     z: 1, weight: 0.6}
+    poses:
+      standing: {angles: {}}
+      flying:   {angles: {body: -10, legs: 35, wing: -30}, root_dy: -0.25}
+    cycles:
+      flap:
+        cycle_s: 0.4
+        stride_frac: 1.2       # flying: the phase follows TIME (motion.py), stride is only used to compute velocity
+        keys:
+          wing: [[0, -60], [0.5, 15], [1, -60]]
+          tail: [[0, 5], [0.5, -5], [1, 5]]
+    layers:
+      breath: {scale_y: 0.02, head_deg: 3, period_s: 1.8}
+      idle:   {sway_deg: 1.5, sway_period_s: 3.5, arm_bones: [wing], arm_deg: 2.5, head_turn_deg: 5.0, head_turn_period_s: 6.0}
+      talk:
+        gestures:
+          - {rise_s: 0.2, angles: {head: -10}}
+          - {rise_s: 0.2, angles: {wing: -25}}
+          - {rise_s: 0.25, angles: {head: 8, tail: 8}}
+        head_nod_deg: 5
+        torso_lean_deg: 2
+      listen: {head_deg: 6}
+      shake:  {amp_frac: 0.01, dur_s: 0.4, rate_hz: 5}
+      hop:    {amp_frac: 0.08, period_s: 0.6}
+      lean:   {deg: 3, period_s: 3.0}

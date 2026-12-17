@@ -1,0 +1,28 @@
+{
+  "story_id": "the-little-mermaid-cut-tongue",
+  "tale_slug": "the-little-mermaid",
+  "style_key": "textbook-2color",
+  "spot_color": "#4A4A7A",
+  "target_age_tier": "younger",
+  "characters": [],
+  "scenes": [
+    {
+      "idx": 1,
+      "vi": "Nàng tiên cá muốn lên bờ. Phù thuỷ biển đồng ý đổi cho nàng đôi chân, nhưng đòi cái giá là giọng hát: bà cắt lưỡi nàng và cất vào một chiếc lọ.",
+      "en": "The little mermaid wanted to go ashore. The sea witch agreed to give her legs, but demanded her voice as the price: she cut out the mermaid's tongue and kept it in a jar.",
+      "image_prompt": "a sea witch holding a vial, a mermaid covering her mouth"
+    },
+    {
+      "idx": 2,
+      "vi": "Trên bờ, nàng kết bạn với hoàng tử dù không nói được. Nhờ tình bạn, phép của phù thuỷ tan và giọng hát trở về.",
+      "en": "On land she befriended the prince though she could not speak. Through friendship, the witch's spell broke and her voice returned.",
+      "image_prompt": "a mermaid and a prince on the beach"
+    },
+    {
+      "idx": 3,
+      "vi": "Vua biển lên bờ dự hội, cả nhà đoàn tụ, nàng về thăm biển bất cứ khi nào nàng muốn.",
+      "en": "The sea king came to the festival, the family reunited, and she could visit the sea whenever she liked.",
+      "image_prompt": "a festival by the sea"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+[Unit]
+Description=storyforge timer: Policy watcher
+
+[Timer]
+OnCalendar=*-*-* 07:00:00
+Persistent=true
+RandomizedDelaySec=120
+
+[Install]
+WantedBy=timers.target

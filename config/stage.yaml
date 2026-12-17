@@ -1,0 +1,58 @@
+# 3D stage.
+# Units: metres in Blender space. The floor is the z = 0 plane, the camera looks along +y.
+version: 1
+
+engine: CYCLES              # CYCLES (runs on CPU) | BLENDER_EEVEE_NEXT (requires a GPU, not headless on Windows)
+samples: 32                 # Cycles: flat colour patches so not many are needed; EEVEE ignores this key
+blender_bin: null           # null = read BLENDER_BIN (.env) then PATH; a wrong file path raises ConfigError
+device: CPU                 # CPU | GPU: GPU needs a correctly installed CUDA/OptiX/HIP driver; if no device is found build_scene.py falls back to CPU with a warning
+
+focal_mm: 40.0              # camera focal length; LOCKED because the floor geometry is derived from it
+sensor_mm: 36.0             # sensor width, matches the Blender default
+camera_height_m: 1.55       # camera height above the floor
+outline_m: 0.012            # inverted-hull shell thickness; the ink line
+
+# The standing columns of the characters, in metres on the floor at DEPTH `mid` (x = 0 is the centre of the frame).
+#
+# These are values at `mid`, not absolute metres: `plan.column_x` multiplies them by `Y / depth_m.mid` (see
+# `COLUMN_REF_DEPTH`), so a column is an ANGULAR position: a character at `left` lands in almost the same pixel
+# column at all three depths. Do not derive frame constraints as if a column were a fixed number of metres:
+# doing so gives the conclusion "the +-1.30 column cuts the character at depth near", and that is WRONG
+# (miscalculated in exactly that way on 2026-09-27).
+#
+# Two real constraints, both tightest at the NEAREST depth, not because the column moves but because the
+# character's ANGULAR width grows as it gets closer (a half-width of 0.34 m is a MEASURED number on the
+# original frame, on the side carrying the wicker basket):
+#   1. Do not leave the frame. This set: `left @ near` touches the left edge at x = 91 px / 1296, leaving 91 px to spare.
+#   2. Two characters side by side must not overlap (scene 3 has `center` + `left` at the same depth). This set:
+#      the smallest `left`-`center` gap is 53 px at `near` (95 px at `mid`, 168 px at `far`).
+# The old set (+-1.30 with depths 3.20/4.60/6.80) also satisfied both: it was not broken, the characters were just too small.
+columns:
+  left: -0.90
+  center: 0.0
+  right: 0.90
+
+# Depth, in metres in front of the camera. near is larger than far because it is closer, not because of a hand-set scale
+#
+# Reduced from 3.20/4.60/6.80 to this set on 2026-09-27: with the old set a character at `mid` filled only 15.9%
+# of the frame height (measured 16.9% including the ink outline), too small to read the hands and the mouth
+# shapes, i.e. the goal of the whole 3D rewrite was not met. This set gives 25.6% / 22.5% / 17.3% at near / mid / far.
+#
+# CONSEQUENCE TO KNOW: `foot_slide_px` is a PIXEL threshold (section 6.4), not a ratio like the other two thresholds,
+# so it depends on depth, AND on the number of step cycles, which also changes when the depth changes. Measured for
+# real: `little-red` scene 02 went from 1.45 to 1.2051 (DOWN, even though pixels per metre rose 1.421x) because the
+# narrower FOV shortens the walk-in distance and `_snap_walk_distance` snaps to 1.25 cycles instead of 2.25; `soi`
+# went from 1.1581 to 1.3131 (UP, because it kept the same 1.25 cycles). The physical slide is about 2.6 mm per cycle
+# and ACCUMULATES.
+# So the threshold passes here partly because the walk-in distance is short: 2.25 cycles at depth 3.20 gives 2.06 px,
+# above 2.0. If a scene with a long walk-in slides, that is NOT a regression of the foot pinning: see D-048.
+#
+# ADJUST HERE, DO NOT ADJUST `focal_mm`: the two parameters can be traded for each other in size (40 mm at 2.6 m
+# is about 70 mm at 4.6 m), but `geometry.solve_camera` only matches the HORIZON LINE of the background image, not
+# the field of view: changing `focal_mm` makes the character the wrong scale against the trees/houses in the
+# background painting with nothing to report an error (the stub background has no objects so you cannot see it, a real
+# background shows it).
+depth_m:
+  near: 2.80
+  mid: 3.20
+  far: 4.20

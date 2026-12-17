@@ -1,0 +1,68 @@
+slug: little-red-riding-hood
+title_vi: Cô bé quàng khăn đỏ
+title_en: Little Red Riding Hood
+origin: perrault_grimm
+public_domain: true
+attribution_required: false
+source_note: >
+  Perrault 1697, Grimm 1812 — public domain. Use only a pre-1930 translation or
+  rewrite from the plot. A modern translation is a separate copyrighted work.
+
+characters: [little-red, grandma, wolf, hunter]
+target_age_tier: younger
+spot_color_key: rust
+
+forbidden_beats:
+  - id: cut-belly
+    tier: A
+    rule: A-7
+    description: the huntsman cuts the wolf's belly open to rescue the grandmother and the girl
+    replacement: >
+      The wolf coughs loudly and the grandmother steps out, unharmed.
+      No knife, no wound, no scene inside the belly.
+  - id: stuff-stones
+    tier: A
+    rule: A-5
+    description: stones are stuffed into the wolf's belly
+    replacement: null
+    action: cut_scene
+  - id: eat-grandma
+    tier: B
+    rule: B-2
+    description: the wolf eats the grandmother
+    replacement: >
+      The wolf swallows the grandmother whole, unharmed. No chewing, no injury.
+      A rescue beat is mandatory right afterwards.
+
+approved_ending: >
+  The grandmother and the girl come out of the wolf's belly unharmed. The terrified wolf runs
+  into the forest and never comes back. The girl learns not to talk to strangers.
+
+required_beats:
+  - resolution
+  - stated_positive_outcome
+  - threat_neutralised_without_violence
+
+notes:
+  - |
+    This story carries the lesson "do not talk to strangers" — keep it,
+    because YouTube's quality standards for children's content count it as an
+    educational value. But watch the imitable_danger rule: do not let the girl
+    walking into the forest alone look like a normal thing to do.
+  - |
+    The wolf must not be drawn with small fangs and drool or glowing red eyes — see
+    image_prompt_hard_block in the ruleset. The wolf is formidable but not horrifying.
+
+# Visual design — described by features (docs/06-COPYRIGHT.md P-3), no studio names
+character_sheets:
+  little-red: >
+    a girl of about seven, Vietnamese, black hair in two braids, a red hooded scarf
+    (use the spot colour), a coarse cloth dress, sandals, a wicker basket in her hand, a cheerful and curious expression
+  grandma: >
+    a kindly old woman with grey hair in a bun at the nape, a brown blouse, a traditional peaked-brim head scarf (khăn mỏ quạ), a small build, round glasses
+  wolf: >
+    a big wolf with dark grey fur drawn in ink lines, a long body, pricked ears, narrow sly eyes,
+    formidable yet still a character from a children's story, mouth closed, no bared fangs
+  hunter: >
+    a middle-aged huntsman, a full beard, a wide-brimmed hat, a leather coat, tall boots, a cloth bag
+    over his shoulder, no weapon in his hands

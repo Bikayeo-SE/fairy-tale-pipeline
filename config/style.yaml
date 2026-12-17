@@ -1,0 +1,183 @@
+# Art direction: see docs/05-ART-DIRECTION.md
+version: 1
+style_key: textbook-2color
+
+palette:
+  paper: "#F2EAD8"    # warm ivory; no yellower, or it looks muddy on a phone
+  ink:   "#1A1A1A"    # near black, not pure black
+
+# The spot colour rotates per tale. This is the channel's main variation mechanism:
+# a colour must not be reused within the last 6 tales.
+spot_colors:
+  - key: blue    
+    hex: "#2E5FA3"
+    name_vi: xanh lam
+  - key: rust    
+    hex: "#A6462E"
+    name_vi: nâu đỏ
+  - key: green   
+    hex: "#2F6B4F"
+    name_vi: xanh lục
+  - key: indigo  
+    hex: "#4A4A7A"
+    name_vi: tím than
+
+spot_rotation:
+  min_gap: 6          # minimum number of tales before a colour is reused
+  enforce: true       # true = block the queue, not just warn
+
+prompt_suffix: |
+  late-20th-century Vietnamese primary-school textbook illustration,
+  two-colour offset print,
+  even, clear black ink lines,
+  a single flat patch of colour {spot_hex},
+  ivory paper background,
+  no gradient, no volumetric shading, no texture,
+  no text in the picture,
+  {layout_hint}
+
+negative_terms:
+  - gradient
+  - volumetric shading
+  - paper texture
+  - watercolor
+  - 3D
+  - cinematic lighting
+  - photorealistic
+
+# Output frames. Scene images are generated separately for each format (aspect_ratio is sent to Gemini,
+# cached in assets/scenes/<story_id>/<format>/), G1 scores each one separately, the voice is shared.
+# `layout_hint` is filled into `{layout_hint}` of prompt_suffix.
+# Output video: out/renders/<slug>/<chapter>/<story_id>-<lang>-<format>.mp4
+formats:
+  vertical:                   # Shorts / TikTok
+    output: [1080, 1920]
+    aspect_ratio: "9:16"
+    layout_hint: "vertical composition, character in the middle of the frame, leave empty space above and below"
+    subtitles: {font_size: 64, margin_v: 300, max_chars_per_line: 40}   # bottom margin clears the player controls
+  horizontal:                 # regular YouTube
+    output: [1920, 1080]
+    aspect_ratio: "16:9"
+    layout_hint: "horizontal composition, character in the middle of the frame, leave empty space on both sides"
+    subtitles: {font_size: 56, margin_v: 90, max_chars_per_line: 60}
+default_formats: [horizontal]   # render_one --format overrides; horizontal + vi is the default when making the demo
+
+render:
+  resolution: "1K"          # switch to "2K" for a strong Ken Burns move (+11 USD/month)
+  fps: 25
+  video_codec: libx264
+  crf: 20
+  audio_bitrate: 192k
+
+ken_burns:
+  # perspective: crops the window with real (non-quantised) coordinates straight on the source image;
+  # 3.7x faster than zoompan and jitters 0.16 px instead of 0.33 (measured 2026-09-21, D-028).
+  # zoompan: the old path, needs prescale_width + yuv444p; kept for comparison.
+  engine: perspective
+  # Tight amplitude because thin lines blur when enlarged, a weakness specific to line art
+  zoom_min: 1.00
+  zoom_max: 1.15
+  prefer_pan_over_zoom: true
+  alternate_direction: true   # reverse direction between scenes to avoid a mechanical feel
+  # ONLY for the zoompan engine: upscale the image first to avoid jitter from integer rounding.
+  # Jitter step ~ 1080/prescale px: 4320 -> 0.25 px, 6000 -> 0.18, 8000 -> 0.135.
+  # Render time is proportional to prescale^2. Measurements are in docs/01-SPEC.md step 06.
+  prescale_width: 4320
+  # ONLY for the perspective engine: upscale with lanczos first, scale back down after. Measurement B11 (2026-09-21)
+  # on a 1 px line: unset = slight aliasing visible only at 3x zoom, 9 s/scene; 1620 = equal to zoompan,
+  # 20 s/scene. Turn on when real Gemini images show thin lines breaking up into grain.
+  perspective_prescale_width: null
+  xfade_s: 0.5                # scene transition duration, centred on the audio boundary
+
+# Style check at gate G1: quantise, then count the distinct colours.
+# The model often adds shading blocks and gradients despite the prompt forbidding them.
+style_check:
+  quantize_colors: 16
+  max_distinct_colors: 6      # black + spot + paper + a few anti-aliasing levels
+  # Real Gemini images (2026-09-21, 8 scenes): all 16 median-cut bins are >= 0.5 % because the paper
+  # background has slight noise, so a raw count gives 16/16. Merging bins closer than 40 (RGB) gives
+  # 2-5 clusters: paper, ink, spot, and one anti-aliasing level of ~1-2 %. A real gradient still
+  # gives > 6 clusters.
+  merge_distance: 40
+  on_fail: regenerate
+  max_attempts: 3
+
+subtitles:
+  font: "Be Vietnam Pro"
+  format: ass                 # not srt: the outline and vertical margin need adjusting for 9:16
+  # Try this string before settling on any font: many fonts break stacked diacritics
+  diacritic_test: "Nghiêng ngả tựa hồ"
+  fonts_dir: assets/fonts     # ffmpeg reads fonts from here, no system install needed
+  max_lines: 2
+  # font_size / margin_v / max_chars_per_line: per format in `formats` above
+
+# Background music: ducking + YouTube loudness normalisation (loudnorm I=-16)
+audio_mix:
+  music_gain_db: -14
+  sidechain: "threshold=0.03:ratio=8:attack=20:release=400"
+  loudnorm: "I=-16:TP=-1.5:LRA=11"
+
+# ---------------------------------------------------------------- second style
+# Each tale picks its style with `style_key` in the script: `textbook-2color` (every key above)
+# or a key under `styles`. Prompts describe ONLY technical characteristics (docs/05-ART-DIRECTION.md).
+styles:
+  gems-cutout:
+    # {palette_hex} = the list of colour codes of the tale's palette
+    prompt_suffix: |
+      handmade 2D cut-out animation,
+      characters are flat patches of colour with a thin dark outline, simple round faces, dot eyes,
+      gouache-painted background with visible brush texture and slightly smudged paint,
+      earthy palette limited to {palette_hex},
+      no text in the picture
+    sheet_suffix: "a single character, full body, three-quarter view, blank beige paper background"
+    background_suffix: "scenery and objects only, NO people, NO creatures, NO text, composition leaves empty space in the middle layer for the character"
+    rig_suffix: "full body from head to toe, facing RIGHT, mouth closed, placed on a perfectly flat magenta #FF00FF background, no shadow cast on the background, nothing in the image except the character"
+    # Measured 2026-09-22 (first real render): the old prompt "six MOUTH shapes ... mouth area only" made Gemini draw THE WHOLE FACE, two 3x3
+    # grids on a beige paper background (mouth cells 77-96 % alpha, failed); now it says "lip-sync mouth shapes sheet" explicitly, tight crop, forbids eyes/nose/hair,
+    # magenta across the whole image, exactly 6 cells.
+    # D-041 (fifth real render): the old wording asked for "teeth" outright, so a fierce animal character (the wolf) was drawn with sharp fangs
+    # and the frame-level G1 blocked `fangs_drool` in scene 3. The rubric was right, our prompt was wrong: the teeth request is removed and
+    # fangs/drool/blood are forbidden outright, even for fierce animals.
+    mouth_suffix: "LIP-SYNC MOUTH SHAPES SHEET of exactly this character: EXACTLY 6 cells, 2 rows x 3 columns, no more. Each cell is ONLY a tightly cropped mouth shape: the lips and the dark interior of the mouth, plus a little skin around the mouth. NO eyes, NO nose, NO hair, NO whole face. NO fangs, NO bared sharp teeth, NO drool, NO blood, even for a fierce animal character; an animal's mouth stays gentle and rounded. Order left to right, then down: A closed, B slightly open, C medium open, D round, E wide open, F pressed. The whole image is a flat magenta #FF00FF background, no paper border, no cell frames, no text, no numbers"
+    # Tail note used when the frame-level check (VLM rubric) forces a background to be regenerated, replacing the textbook sentence "draw flat in exactly three colours"
+    regen_hint: "Keep the gouache background with visible brush texture, no characters, no text, nothing frightening"
+    # Safety escalation ladder per asset type (step 0 = original prompt). Textbook scene pictures still use images.yaml.safety_ladder.
+    ladders:
+      background: ["", "wider camera angle, scenery seen from far away", "only sky and ground, minimal, no objects"]
+      mouth: ["", "six simple mouth shapes, absolutely NO fangs or sharp teeth, an animal's mouth stays gentle", "six mouth shapes as minimal curves"]
+      rig: ["", "neutral expression, no teeth, no claws, arms and legs STILL clearly separated from the body", "keep the character as is and change only the pose: move both arms even FURTHER from the body so the empty background shows clearly between arm and torso, legs apart", "simplest possible silhouette, arms and legs clearly spread, no props"]
+    key_color: "#FF00FF"
+    keying:
+      hue_center_deg: 300
+      hue_tol_deg: 25
+      sat_min: 0.45
+      val_min: 0.35
+      erode_px: 1
+      feather_px: 1
+    # Thresholds for the asset layer of G1 (no model). Recalibrate once real Gemini images exist (like merge_distance).
+    asset_check:
+      bg_min_local_std: 6.0        # mean grey standard deviation inside bg_block_px blocks; a flat background is ~0
+      bg_block_px: 32
+      pose_alpha_min: 0.15
+      pose_alpha_max: 0.70
+      pose_edge_margin_px: 4
+      pose_max_colors: 12          # counted on the raw image (with magenta) after median-cut 16 + merge 40
+      # Pose colours are counted on the raw image (with magenta): median-cut, then merge bins closer than `merge`, same idea as style_check
+      pose_quantize_colors: 16
+      pose_merge_distance: 40.0
+      mouth_min_ink_fraction: 0.02
+      mouth_max_ink_fraction: 0.60
+      kp_tol_px: 12               # an anchor vision keypoint must have an opaque pixel within +-12 px on rig.png (rig spec section 2.4)
+      limb_gap_min_frac: 0.30     # between two bones in body.gap_pairs (near/far shin, front/back leg, ...) at least 30 % of the points must be transparent
+      # Maximum shared boundary between limb/torso masks in body.touch_pairs (forearm/torso, wing/torso, ...) after
+      # rig.partition: a limb pressed against the torso will cut into the torso when it rotates. Measured on 4 real rigs
+      # (D-040 addendum): little-red 17/0 %, hunter 11/16 %, ba 0/0 %, soi 20/12 % (ba = grandmother, soi = wolf); in practice within 0-20 %.
+      limb_touch_max_frac: 0.35
+      max_attempts: 3
+    palettes:
+      - {key: warm-ochre, name_vi: đất vàng ấm,   colors: ["#C8973E", "#8C5A2B", "#E8D6A8", "#4F3A1E", "#A34A2A", "#F1E8D2"]}
+      - {key: teal-dusk,  name_vi: lam chàm chiều, colors: ["#2F6F73", "#1E3F45", "#B8C9B4", "#E4D9B8", "#8A4B3C"]}
+      - {key: olive-moss, name_vi: rêu ô liu,      colors: ["#6B7A3A", "#3E4A22", "#C9C08A", "#8E5A3B", "#EFE6CC", "#2B2A20"]}
+      - {key: plum-night, name_vi: mận đêm,        colors: ["#5A3A5C", "#2E2233", "#C89AA6", "#E6D5C3", "#8B6B3D"]}
+      - {key: slate-blue, name_vi: xám lam,        colors: ["#4F6B8A", "#2C3E55", "#B9C4CF", "#E8E1D3", "#A8703F", "#7A2E2E"]}
+      - {key: rust-clay,  name_vi: gạch nung,      colors: ["#A6462E", "#5E2A1C", "#D9A066", "#F0DEC0", "#3F4A3C"]}

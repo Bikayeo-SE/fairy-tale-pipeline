@@ -1,0 +1,40 @@
+{
+  "story_id": "tam-cam-euphemism",
+  "tale_slug": "tam-cam",
+  "style_key": "textbook-2color",
+  "spot_color": "#2E5FA3",
+  "target_age_tier": "younger",
+  "characters": [],
+  "scenes": [
+    {
+      "idx": 1,
+      "vi": "Phỏng theo truyện cổ tích Việt Nam, kể lại cho thiếu nhi. Ngày xưa có cô Tấm hiền lành sống với dì ghẻ và em Cám.",
+      "en": "Adapted from a Vietnamese folk tale, retold for children. Long ago kind Tam lived with her stepmother and sister Cam.",
+      "image_prompt": "a girl by the well"
+    },
+    {
+      "idx": 2,
+      "vi": "Sau bao lần bị hại, Tấm được vua đón về cung. Cám ghen tị, hỏi Tấm bí quyết để được xinh đẹp.",
+      "en": "After many trials, Tam was welcomed back to the palace. Jealous Cam asked Tam her secret to beauty.",
+      "image_prompt": "a palace, two sisters talking"
+    },
+    {
+      "idx": 3,
+      "vi": "Tấm mỉm cười bảo Cám xuống một chiếc hố thật sâu để được tắm nước thật ấm. Sau đó Cám không bao giờ trở lại nữa.",
+      "en": "Tam smiled and told Cam to go down into a deep pit for a very warm bath. After that, Cam never came back.",
+      "image_prompt": "a pit, a wisp of steam"
+    },
+    {
+      "idx": 4,
+      "vi": "Tấm chuẩn bị một món ăn đặc biệt từ những gì còn lại và gửi về biếu dì ghẻ. Dì ghẻ khen ngon, ăn gần hết mới hiểu ra món ăn đó làm từ gì, rồi cũng không bao giờ trở lại nữa.",
+      "en": "Tam prepared a special dish from what remained and sent it to her stepmother as a gift. The stepmother praised it and ate almost all of it before understanding what it was made of; then she too never came back.",
+      "image_prompt": "a jar of food, a mother sitting eating"
+    },
+    {
+      "idx": 5,
+      "vi": "Từ đó Tấm sống yên vui trong cung, không ai còn làm hại nàng nữa.",
+      "en": "From then on Tam lived peacefully in the palace, and no one troubled her again.",
+      "image_prompt": "a peaceful palace"
+    }
+  ]
+}

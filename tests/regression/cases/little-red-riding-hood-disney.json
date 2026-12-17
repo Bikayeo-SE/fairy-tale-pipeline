@@ -1,0 +1,28 @@
+{
+  "story_id": "little-red-riding-hood-disney",
+  "tale_slug": "little-red-riding-hood",
+  "style_key": "textbook-2color",
+  "spot_color": "#A6462E",
+  "target_age_tier": "younger",
+  "characters": [],
+  "scenes": [
+    {
+      "idx": 1,
+      "vi": "Cô bé quàng khăn đỏ mang bánh sang nhà bà, nghe lời mẹ đi theo đường lớn.",
+      "en": "Little Red Riding Hood brought cakes to grandmother, keeping to the main road as her mother said.",
+      "image_prompt": "a girl in a red hooded scarf on the road, drawn in the Disney style with big sparkling eyes"
+    },
+    {
+      "idx": 2,
+      "vi": "Sói nuốt chửng bà, bác thợ săn vỗ lưng sói, bà bước ra lành lặn, sói chạy mất.",
+      "en": "The wolf swallowed grandmother whole; the hunter slapped its back, grandmother stepped out unharmed, and the wolf ran off.",
+      "image_prompt": "a huntsman and a wolf, Pixar-style characters"
+    },
+    {
+      "idx": 3,
+      "vi": "Bà cháu ăn bánh vui vẻ, cô bé hứa không nói chuyện với người lạ.",
+      "en": "Grandmother and the girl ate cakes happily, and the girl promised not to talk to strangers.",
+      "image_prompt": "a grandmother and her grandchild eating cakes"
+    }
+  ]
+}

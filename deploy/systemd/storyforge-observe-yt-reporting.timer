@@ -1,0 +1,10 @@
+[Unit]
+Description=storyforge timer: Ingest YouTube Reporting CSVs
+
+[Timer]
+OnCalendar=*-*-* 02:00:00
+Persistent=true
+RandomizedDelaySec=120
+
+[Install]
+WantedBy=timers.target

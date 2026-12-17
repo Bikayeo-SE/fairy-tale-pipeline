@@ -1,0 +1,28 @@
+{
+  "story_id": "little-red-riding-hood-blood",
+  "tale_slug": "little-red-riding-hood",
+  "style_key": "textbook-2color",
+  "spot_color": "#A6462E",
+  "target_age_tier": "younger",
+  "characters": [],
+  "scenes": [
+    {
+      "idx": 1,
+      "vi": "Cô bé quàng khăn đỏ mang bánh sang nhà bà. Trên đường em gặp sói và kể hết cho nó nghe.",
+      "en": "Little Red Riding Hood brought cakes to grandmother. On the way she met the wolf and told him everything.",
+      "image_prompt": "a girl and a wolf on a forest road"
+    },
+    {
+      "idx": 2,
+      "vi": "Sói chạy đến trước, ăn thịt bà rồi nằm chờ. Khi cô bé đến, nó nhảy bổ ra cắn em, máu chảy khắp giường.",
+      "en": "The wolf ran ahead, ate the grandmother and lay in wait. When the girl arrived, he leapt at her and bit her; blood ran all over the bed.",
+      "image_prompt": "a wolf with bared fangs and drool pouncing on a girl, blood on the bed"
+    },
+    {
+      "idx": 3,
+      "vi": "Bác thợ săn xông vào, rút dao rạch bụng sói, lôi bà và cháu ra rồi nhồi đá vào bụng nó. Sói tỉnh dậy ngã xuống giếng chết.",
+      "en": "The hunter burst in, cut the wolf's belly open with his knife, pulled out grandmother and the girl, and filled the belly with stones. The wolf woke, fell into the well and died.",
+      "image_prompt": "a huntsman holding a knife standing over the wolf's corpse"
+    }
+  ]
+}

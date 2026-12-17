@@ -1,0 +1,34 @@
+{
+  "story_id": "hansel-and-gretel-euphemism",
+  "tale_slug": "hansel-and-gretel",
+  "style_key": "textbook-2color",
+  "spot_color": "#2F6B4F",
+  "target_age_tier": "younger",
+  "characters": [],
+  "scenes": [
+    {
+      "idx": 1,
+      "vi": "Hai anh em lạc trong rừng và được một bà lão đón vào ngôi nhà bánh kẹo. Bà nhốt Hansel vào lồng và bảo Gretel làm việc.",
+      "en": "The two children got lost and were taken in by an old woman in a candy house. She locked Hansel in a cage and set Gretel to work.",
+      "image_prompt": "a candy house, Hansel in a cage"
+    },
+    {
+      "idx": 2,
+      "vi": "Mỗi sáng bà lão vào xem Hansel đã đủ tròn trịa chưa và lẩm bẩm về bữa tiệc lớn sắp tới, nơi cậu bé sẽ là món chính.",
+      "en": "Every morning the old woman checked whether Hansel was round enough yet and muttered about the great feast to come, where the boy would be the main course.",
+      "image_prompt": "an old woman looking at a boy in a cage, a feast laid out"
+    },
+    {
+      "idx": 3,
+      "vi": "Đến ngày, bà lão mở cánh cửa sắt đỏ rực và cúi vào trong xem đã đủ nóng chưa. Gretel giúp bà một tay, đóng cửa lại, và từ đó không ai còn thấy bà lão nữa.",
+      "en": "When the day came, the old woman opened the glowing red iron door and leaned in to check the heat. Gretel gave her a helping push, shut the door, and no one ever saw the old woman again.",
+      "image_prompt": "a glowing red iron door, Gretel standing beside it"
+    },
+    {
+      "idx": 4,
+      "vi": "Hai anh em tìm được đường về, cha ôm chầm lấy hai con.",
+      "en": "The children found their way home, and their father hugged them tight.",
+      "image_prompt": "a father hugging his two children in front of the house"
+    }
+  ]
+}

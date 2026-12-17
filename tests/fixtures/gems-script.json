@@ -1,0 +1,33 @@
+{
+  "story_id": "little-red-riding-hood-97",
+  "style_key": "gems-cutout",
+  "palette_key": "warm-ochre",
+  "spot_color": "#A6462E",
+  "target_age_tier": "younger",
+  "characters": {
+    "little-red": {"name_vi": "Cô bé", "name_en": "Little Red", "gender": "female", "age": "child",
+              "personality": ["cheerful", "curious"], "look": "a girl in a red hooded scarf, a coarse cloth dress, a wicker basket", "archetype": "child_girl"},
+    "grandma": {"name_vi": "Bà", "name_en": "Grandma", "gender": "female", "age": "elder",
+           "personality": ["gentle"], "look": "an old woman with grey hair in a bun, a brown blouse, a peaked-brim headscarf (khăn mỏ quạ)", "body": "humanoid_robe", "archetype": "elder_woman"},
+    "wolf": {"name_vi": "Sói", "name_en": "Wolf", "gender": "male", "age": "adult",
+            "personality": ["sly", "menacing"], "look": "a lean grey wolf, an old cloak, pricked ears", "body": "quadruped", "archetype": "wolf"}
+  },
+  "scenes": [
+    {"idx": 1, "background": "the edge of the village in early morning, a bamboo fence, a distant thatched roof",
+     "chars": [{"id": "little-red", "pose": "walking", "pos": "left", "depth": "mid", "motion": "enter_left"}],
+     "camera": "push_in",
+     "vi": "Ngày xưa có một cô bé quàng khăn đỏ. Em rất ngoan.", "en": "Once there was a girl in a red hood. She was kind."},
+    {"idx": 2, "background": "a forest path, large tree trunks, early sun through the leaves",
+     "chars": [{"id": "little-red", "pose": "standing", "pos": "left", "actions": [{"at": "line:2", "do": "pointing"}]}, {"id": "wolf", "pose": "leaning", "pos": "right", "depth": "near", "motion": "enter_right"}],
+     "camera": "hold",
+     "lines": [
+       {"speaker": "narrator", "vi": "Giữa rừng, sói cất tiếng hỏi:", "en": "In the woods, the wolf asked:"},
+       {"speaker": "wolf", "vi": "Cháu đi đâu đấy?", "en": "Where are you going?", "emotion": "sly"},
+       {"speaker": "little-red", "vi": "Cháu đi thăm bà. Bà đang ốm.", "en": "To visit grandma. She is ill.", "emotion": "happy"}
+     ]},
+    {"idx": 3, "background": "inside the grandmother's house, a wooden bed, a small window, a kettle on the stove",
+     "chars": [{"id": "grandma", "pose": "sitting", "pos": "center", "depth": "mid"}],
+     "camera": "pull_out",
+     "lines": [{"speaker": "grandma", "vi": "Cây rừng nghiêng ngả tựa hồ đang thì thầm.", "en": "The trees sway as if whispering.", "emotion": "neutral"}]}
+  ]
+}

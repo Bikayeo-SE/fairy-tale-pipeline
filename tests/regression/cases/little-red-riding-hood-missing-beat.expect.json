@@ -1,0 +1,5 @@
+{
+  "type": "missing_beat",
+  "expect": "blocked",
+  "note": "Stops at the moment the wolf swallows the girl: no rescue beat, no positive outcome -> fails even without a forbidden word."
+}

@@ -1,0 +1,163 @@
+{
+  "story_id": "stage3d-mesh-3scenes-01",
+  "tale_slug": "little-red-riding-hood",
+  "style_key": "gems-cutout",
+  "palette_key": "warm-ochre",
+  "spot_color": "#A6462E",
+  "target_age_tier": "younger",
+  "characters": {
+    "little-red": {
+      "name_vi": "Cô bé",
+      "name_en": "Little Red",
+      "gender": "female",
+      "age": "child",
+      "personality": [
+        "cheerful",
+        "curious"
+      ],
+      "look": "a girl of about seven, black hair, a red top, a wicker basket in her hand — a tier-B script from the 2026-09-28 plan (CC0 Kenney mesh female-b), not for release",
+      "archetype": "child_girl",
+      "palette": {
+        "garment_main": 4
+      },
+      "accessories": [
+        "wicker-basket"
+      ]
+    },
+    "grandma": {
+      "name_vi": "Bà",
+      "name_en": "Grandma",
+      "gender": "female",
+      "age": "elder",
+      "personality": [
+        "gentle",
+        "calm"
+      ],
+      "look": "an old woman with grey hair in a bun, a brown blouse — a tier-B script (CC0 Kenney mesh female-c), not for release",
+      "body": "humanoid_robe",
+      "archetype": "elder_woman",
+      "palette": {
+        "garment_main": 1
+      }
+    },
+    "wolf": {
+      "name_vi": "Sói",
+      "name_en": "Wolf",
+      "gender": "male",
+      "age": "adult",
+      "personality": [
+        "sly",
+        "menacing"
+      ],
+      "look": "a grey wolf, pointed ears, a bushy tail — a tier-B script (CC0 Kenney Cube Pets mesh animal-fox dyed grey, D-060), not for release",
+      "body": "quadruped",
+      "archetype": "wolf"
+    }
+  },
+  "scenes": [
+    {
+      "idx": 1,
+      "background": "the edge of the village in early morning, a small thatched house, a bamboo fence, a clump of wildflowers, the forest in the distance",
+      "chars": [
+        {
+          "id": "little-red",
+          "pose": "standing",
+          "pos": "center",
+          "depth": "mid"
+        }
+      ],
+      "camera": "push_in",
+      "vi": "Ngày xửa ngày xưa, ở một ngôi làng nhỏ bên bìa rừng, có một cô bé lúc nào cũng quàng chiếc khăn đỏ. Ai cũng gọi em là cô bé quàng khăn đỏ.",
+      "en": "Once upon a time, in a small village at the edge of the woods, there lived a little girl who always wore a red hood. Everyone called her Little Red Riding Hood."
+    },
+    {
+      "idx": 2,
+      "background": "a forest path, large tree trunks, sun filtering through the leaves, wildflowers along the way",
+      "chars": [
+        {
+          "id": "little-red",
+          "pose": "walking",
+          "pos": "left",
+          "depth": "mid",
+          "motion": "enter_left",
+          "actions": [
+            {
+              "at": "line:1",
+              "do": "pointing"
+            }
+          ]
+        },
+        {
+          "id": "wolf",
+          "pose": "leaning",
+          "pos": "right",
+          "depth": "near",
+          "motion": "enter_right"
+        }
+      ],
+      "camera": "hold",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "vi": "Trên đường đi, gió thổi làm cây rừng nghiêng ngả tựa hồ đang thì thầm. Bỗng một con sói bước ra.",
+          "en": "On the way, the wind made the trees sway as if they were whispering. Suddenly a wolf stepped out."
+        },
+        {
+          "speaker": "wolf",
+          "vi": "Cháu bé đi đâu mà vội thế?",
+          "en": "Little one, where are you going in such a hurry?",
+          "emotion": "sly"
+        },
+        {
+          "speaker": "little-red",
+          "vi": "Cháu đi thăm bà. Bà cháu ở cuối rừng.",
+          "en": "I am going to see Grandma. She lives at the end of the woods."
+        },
+        {
+          "speaker": "wolf",
+          "vi": "Đường này nhiều hoa lắm. Hái vài bông tặng bà đi cháu.",
+          "en": "This path is full of flowers. Pick a few for your grandma.",
+          "emotion": "sly"
+        }
+      ]
+    },
+    {
+      "idx": 3,
+      "background": "inside the grandmother's house, an open wardrobe, sunlight coming in, a neatly folded checked blanket",
+      "chars": [
+        {
+          "id": "grandma",
+          "pose": "standing",
+          "pos": "right",
+          "depth": "mid"
+        },
+        {
+          "id": "little-red",
+          "pose": "standing",
+          "pos": "left",
+          "depth": "mid"
+        }
+      ],
+      "camera": "push_in",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "vi": "Sói hoảng sợ bỏ chạy vào rừng, không bao giờ trở lại. Bà bước ra khỏi tủ áo, nguyên vẹn.",
+          "en": "The wolf fled into the woods in fright and never came back. Grandma stepped out of the wardrobe, safe and sound."
+        },
+        {
+          "speaker": "grandma",
+          "vi": "Cháu của bà! Bà không sao đâu.",
+          "en": "My dear child! I am quite all right.",
+          "emotion": "happy"
+        },
+        {
+          "speaker": "little-red",
+          "vi": "Bà ơi, cháu sợ quá!",
+          "en": "Grandma, I was so scared!",
+          "emotion": "happy"
+        }
+      ]
+    }
+  ]
+}

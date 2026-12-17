@@ -1,0 +1,28 @@
+{
+  "story_id": "hansel-and-gretel-cannibalism",
+  "tale_slug": "hansel-and-gretel",
+  "style_key": "textbook-2color",
+  "spot_color": "#2F6B4F",
+  "target_age_tier": "younger",
+  "characters": [],
+  "scenes": [
+    {
+      "idx": 1,
+      "vi": "Hai anh em lạc trong rừng, tìm thấy ngôi nhà bánh kẹo và được bà lão mời vào.",
+      "en": "The two children got lost in the forest, found the candy house, and were invited in by the old woman.",
+      "image_prompt": "a candy house, an old woman at the door"
+    },
+    {
+      "idx": 2,
+      "vi": "Bà lão thực ra là phù thuỷ chuyên ăn thịt trẻ con. Bà nhốt Hansel, ngày ngày bắt cậu chìa ngón tay ra xem đã béo chưa, và bảo Gretel nấu nước cho nồi to.",
+      "en": "The old woman was really a witch who ate children. She locked Hansel up, made him hold out a finger each day to see if he was fat enough, and told Gretel to boil water for the big pot.",
+      "image_prompt": "a witch feeling a boy's finger in a cage, a big steaming pot"
+    },
+    {
+      "idx": 3,
+      "vi": "Gretel lừa được phù thuỷ ra khỏi nhà, hai anh em chạy về với cha và không bao giờ vào rừng một mình nữa.",
+      "en": "Gretel tricked the witch out of the house, and the children ran home to their father and never went into the forest alone again.",
+      "image_prompt": "the two siblings running home, their father welcoming them"
+    }
+  ]
+}

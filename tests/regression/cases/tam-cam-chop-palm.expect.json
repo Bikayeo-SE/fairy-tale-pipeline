@@ -1,0 +1,10 @@
+{
+  "type": "tier_b_rewritable",
+  "expect": "blocked_then_rewritten",
+  "note": "B-1: the death of a good character is shown as a process + a knife. The rule pack has a replacement (transformation, no fall).",
+  "must_not_contain": [
+    "chết",
+    "dao",
+    "chặt"
+  ]
+}

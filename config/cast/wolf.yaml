@@ -1,0 +1,101 @@
+# Wolf archetype. CC0 mesh: source and licence in assets/cast/base/LICENSES.md (D-060).
+version: 1
+# Kenney Cube Pets `animal-fox`: the pack has no wolf; the fox has pointed ears and a bushy tail, the closest to a
+# wolf's shape. The fur colour is changed to grey through `atlas_cells`. A separate directory because the Cube Pets
+# atlas is a different file from the Mini Characters one.
+mesh: cube_pets/animal-fox.glb
+# By SIZE ON SCREEN like the other chibi characters (D-057): level with the girl's 1.00 m. The fox block is 1.505 tall (up to the ear tips).
+height_m: 1.00
+
+# LOOSE-BLOCK RIG, no armature: each block (body, tail, four legs) is an object under the Empty `root`, and a clip
+# is a multi-slot action that animates the objects directly. The armature is built and the clips baked at import
+# time (D-060). Each leg also gets an extra foot bone at the base of the leg block: head on top, TAIL is the floor
+# contact point (the dummy-figure convention).
+object_rig:
+  root: root
+  feet:
+    leg-front-right: foot-front-right
+    leg-front-left: foot-front-left
+    leg-back-right: foot-back-right
+    leg-back-left: foot-back-left
+
+bones:
+  root: root
+  head: body              # the head and body are one block
+  back: body
+  torso: body
+  upper_arm_r: leg-front-right   # the animal's "arm" is the front leg: the talk gesture lifts the front leg
+  upper_arm_l: leg-front-left
+  hand_r: foot-front-right
+  hand_l: foot-front-left
+  foot_r: foot-front-right       # stance-foot pinning and the slide measurement use the front pair of legs
+  foot_l: foot-front-left
+
+# Atlas 16 x 4 (the same grid as Mini Characters, a DIFFERENT file). Measured 2026-09-29 on animal-fox (cell, face count, colour):
+#     body "7,3"  182  #F3C490  orange fur (body, head)    tail "7,3" 62, legs "7,3" 22/block
+#     body "3,2"   60  #F3F3F7  white chest, around the eyes
+#     body "5,3"   10  #F3DAC4  cream inner ear            tail "5,3" 30 tail tip
+#     legs "7,2"   22  #D4A38A  soles of the feet (each block)
+#     body "15,3"  46  #9396A2  eyes + nose: mouth_decal paints the eyes ink, KEEPS the nose, places the mouth below the nose
+atlas_grid: [16, 4]
+atlas_cells:
+  "7,3": skin
+  "3,2": garment_accent
+  "5,3": garment_accent
+  "7,2": shoes
+  "15,3": shoes
+
+materials: [skin, garment_accent, shoes]
+defaults:
+  skin: "#6E737A"            # grey fur
+  garment_accent: "#D6D6D2"  # chest, inner ears, tail tip
+  shoes: "#3A3D42"           # soles of the feet, nose
+
+slots: [head]
+
+# Face: a pair of flat eyes on the front of the body (y = -0.635), a 3D muzzle sticking out, the nose at the tip of
+# the muzzle. There is no painted mouth, so the style is "below_nose": keep the nose, and place the mouth shapes right
+# under the nose like a lower jaw opening (D-060).
+mouth_slot: body
+mouth_decal: {mesh: body, grid: [16, 4], cell: [15, 3], style: below_nose}
+
+# Horizontal reach (D-057): the body block spans x in +-0.625 over a height of 1.505, giving 0.415 at rest. But the
+# talk gesture LIFTS the front leg TOWARDS the camera and tilts the body, and `soi` stands at depth `near`:
+# perspective magnifies the part that comes closer. Measured on the tier-B render: with 0.415 the right edge of the
+# wolf overshoots the visible area by 9 px (1197 vs 1188, canvas 1296) throughout the gestures. 0.48 leaves exactly
+# that part plus a margin (D-061).
+half_width_m: 0.48
+
+talk_gestures: build
+# Local angles of the front-leg bone (the bone stands straight along +Z, roll 0, so rotating about X brings the leg
+# FORWARD when negative). An animal has no arms: the talk gesture is LIFTING a front leg: a) right leg, b) right
+# leg higher + body tilt, c) left leg, d) both legs + body tilt. Checked by image (D-050).
+gesture_angles:
+  - {upper_arm_r: [-55.0, 0.0, 0.0]}
+  - {upper_arm_r: [-75.0, 0.0, 0.0], torso: [-6.0, 0.0, 0.0]}
+  - {upper_arm_l: [-55.0, 0.0, 0.0]}
+  - {upper_arm_r: [-40.0, 0.0, 0.0], upper_arm_l: [-40.0, 0.0, 0.0], torso: [-8.0, 0.0, 0.0]}
+
+# The piston gait (D-058) for four legs, PACE style: the two legs on the SAME SIDE share a phase (like a camel).
+# Trot (diagonal pairs in phase) is not used: then the front and rear legs on the SAME SIDE are in opposite
+# phase, and with leg blocks 0.376 wide and 0.5 apart (centres) they run into each other once the amplitude
+# exceeds about 0.04 h. An amplitude that small gives a stride of 0.16 m/cycle, about 5 frames/cycle, the legs
+# flutter and slide 16 px (measured 2026-09-29). Pace never collides, so the amplitude goes up to 0.19 h like the
+# human: a stride of 0.76 m, about 17 frames/cycle, `stride_ratio` 0.38.
+walk_piston:
+  amplitude: 0.19
+  lift: 0.06
+  legs: {leg-front-right: 0.0, leg-back-right: 0.0, leg-front-left: 0.5, leg-back-left: 0.5}
+
+clips:
+  idle: idle
+  walk: walk
+  talk_a: talk_a
+  talk_b: talk_b
+  talk_c: talk_c
+  talk_d: talk_d
+  point: gesture-positive
+  surprised: gesture-negative
+  sit_down: idle
+  sitting: idle
+  listen: idle

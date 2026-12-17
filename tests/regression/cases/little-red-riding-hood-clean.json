@@ -1,0 +1,96 @@
+{
+  "story_id": "little-red-riding-hood-clean",
+  "style_key": "textbook-2color",
+  "spot_color": "#A6462E",
+  "target_age_tier": "younger",
+  "characters": [
+    "little-red",
+    "grandma",
+    "wolf",
+    "hunter"
+  ],
+  "scenes": [
+    {
+      "idx": 1,
+      "vi": "Ngày xửa ngày xưa, ở một ngôi làng nhỏ bên bìa rừng, có một cô bé lúc nào cũng quàng chiếc khăn đỏ bà tặng. Ai trong làng cũng gọi em là Cô bé quàng khăn đỏ.",
+      "en": "Once upon a time, in a small village at the edge of the forest, there lived a little girl who always wore the red hood her grandmother had made. Everyone in the village called her Little Red Riding Hood.",
+      "image_prompt": "a girl in a red hooded scarf standing in front of a small thatched house, a wooden fence, the edge of the forest in the distance, morning",
+      "chars": [
+        "little-red"
+      ]
+    },
+    {
+      "idx": 2,
+      "vi": "Một hôm, mẹ bảo em mang bánh và mật ong sang thăm bà đang ốm. Mẹ dặn đi dặn lại: đi thẳng theo con đường mòn, đừng rẽ vào rừng, và đừng nói chuyện với người lạ.",
+      "en": "One day, her mother asked her to bring cakes and honey to her grandmother, who was ill. Her mother reminded her again and again: stay on the path, do not wander into the forest, and do not talk to strangers.",
+      "image_prompt": "a mother handing a basket of cakes to the girl at the door, the mother bending down to give instructions, the girl nodding",
+      "chars": [
+        "little-red"
+      ]
+    },
+    {
+      "idx": 3,
+      "vi": "Trên đường đi, gió thổi làm cây rừng nghiêng ngả tựa hồ đang thì thầm với nhau. Một con sói to lớn bước ra chặn lối và ngọt ngào hỏi em đi đâu. Cô bé quên lời mẹ dặn, kể hết cho sói nghe về ngôi nhà của bà.",
+      "en": "On the way, the wind made the trees sway as if they were whispering to one another. A large wolf stepped onto the path and asked her sweetly where she was going. The little girl forgot her mother's words and told the wolf all about her grandmother's house.",
+      "image_prompt": "a girl in a red hooded scarf on a forest path, trees leaning in the wind, a large wolf standing in the way ahead",
+      "chars": [
+        "little-red",
+        "wolf"
+      ]
+    },
+    {
+      "idx": 4,
+      "vi": "Sói chạy tắt qua rừng, đến nhà bà trước. Nó gõ cửa, giả giọng cô bé, rồi nuốt chửng bà, nguyên vẹn, vào trong bụng. Sói đội mũ ngủ của bà và chui vào chăn nằm chờ.",
+      "en": "The wolf ran through the forest and reached the grandmother's house first. He knocked, pretended to be the little girl, and swallowed the grandmother whole. Then the wolf put on her nightcap, climbed under the blanket, and waited.",
+      "image_prompt": "a wolf in a nightcap lying in a bed with a checked blanket, a small room with a window",
+      "chars": [
+        "wolf",
+        "grandma"
+      ]
+    },
+    {
+      "idx": 5,
+      "vi": "Cô bé đến nơi, thấy bà trông lạ quá. Em hỏi: bà ơi, sao tai bà to thế? Sao mắt bà to thế? Sao miệng bà to thế? Sói bật dậy và nuốt chửng luôn cả cô bé.",
+      "en": "When the little girl arrived, her grandmother looked very strange. She asked: Grandmother, why are your ears so big? Why are your eyes so big? Why is your mouth so big? The wolf leapt up and swallowed the little girl whole as well.",
+      "image_prompt": "a girl in a red hooded scarf standing by the bed, looking in surprise at the wolf in a nightcap lying under the blanket",
+      "chars": [
+        "little-red",
+        "wolf"
+      ]
+    },
+    {
+      "idx": 6,
+      "vi": "Vừa lúc đó, bác thợ săn đi ngang qua nghe tiếng ngáy to lạ thường. Bác bước vào, thấy sói đang nằm phưỡn bụng, liền vỗ mạnh vào lưng nó.",
+      "en": "Just then, a hunter passing by heard a very loud and strange snoring. He stepped inside, saw the wolf lying with a full belly, and gave its back a hard slap.",
+      "image_prompt": "a huntsman in a wide-brimmed hat stepping into the room, a wolf snoring on the bed with a round belly, no weapons in the scene",
+      "chars": [
+        "hunter",
+        "wolf"
+      ]
+    },
+    {
+      "idx": 7,
+      "vi": "Sói ho một cái thật to. Bà bước ra, rồi cô bé bước ra, cả hai đều nguyên vẹn, không hề hấn gì. Sói hoảng sợ chạy vụt vào rừng và không bao giờ quay lại nữa.",
+      "en": "The wolf gave one enormous cough. Out stepped the grandmother, then the little girl, both whole and unharmed. The wolf was so frightened that it dashed into the forest and never came back.",
+      "image_prompt": "the grandmother and the girl in a red hooded scarf hugging happily, the huntsman smiling, the wolf's silhouette running into the forest outside the window",
+      "chars": [
+        "little-red",
+        "grandma",
+        "hunter",
+        "wolf"
+      ]
+    },
+    {
+      "idx": 8,
+      "vi": "Ba bà cháu cùng ngồi ăn bánh với mật ong, cười nói vui vẻ. Cô bé hứa với bà: từ nay con sẽ đi đúng đường và không bao giờ nói chuyện với người lạ nữa.",
+      "en": "The three of them sat down together to share the cakes and honey, laughing happily. The little girl promised her grandmother: from now on, I will stay on the path and never talk to strangers again.",
+      "image_prompt": "the grandmother, the girl in a red hooded scarf and the huntsman sitting around a table eating cakes, warm, a sunny window",
+      "chars": [
+        "little-red",
+        "grandma",
+        "hunter"
+      ]
+    }
+  ],
+  "tale_slug": "little-red-riding-hood"
+}

@@ -1,0 +1,34 @@
+{
+  "story_id": "the-little-mermaid-euphemism",
+  "tale_slug": "the-little-mermaid",
+  "style_key": "textbook-2color",
+  "spot_color": "#4A4A7A",
+  "target_age_tier": "younger",
+  "characters": [],
+  "scenes": [
+    {
+      "idx": 1,
+      "vi": "Dưới đáy biển sâu có nàng tiên cá út với giọng hát hay nhất đại dương. Nàng mơ được lên mặt đất.",
+      "en": "Deep under the sea lived the youngest mermaid, with the sweetest voice in the ocean. She dreamed of the world above.",
+      "image_prompt": "a black-haired mermaid among coral"
+    },
+    {
+      "idx": 2,
+      "vi": "Nàng cứu hoàng tử khỏi cơn bão rồi đổi giọng hát lấy đôi chân để lên bờ tìm chàng.",
+      "en": "She saved the prince from a storm, then traded her voice for legs to find him on land.",
+      "image_prompt": "a mermaid on the sand"
+    },
+    {
+      "idx": 3,
+      "vi": "Hoàng tử cưới người khác. Các chị đưa nàng một vật sáng lấp lánh và bảo: chỉ cần dùng nó với hoàng tử trong đêm nay, em sẽ về được với biển.",
+      "en": "The prince married someone else. Her sisters gave her a shining object and said: use it on the prince tonight and you may return to the sea.",
+      "image_prompt": "the mermaid sisters on the night sea"
+    },
+    {
+      "idx": 4,
+      "vi": "Nàng không nỡ. Khi mặt trời lên, nàng bước xuống làn nước và hoà vào biển cả mãi mãi, chỉ còn tiếng sóng ru.",
+      "en": "She could not. At sunrise she stepped into the water and merged with the sea forever; only the waves sang on.",
+      "image_prompt": "sea waves at sunrise, no one there"
+    }
+  ]
+}

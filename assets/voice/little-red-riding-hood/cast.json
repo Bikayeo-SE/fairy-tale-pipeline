@@ -1,0 +1,24 @@
+{
+  "vi": {
+    "wolf": {
+      "language_code": "vi-VN",
+      "name": "vi-VN-Chirp3-HD-Fenrir",
+      "rate": 0.92
+    },
+    "little-red": {
+      "language_code": "vi-VN",
+      "name": "vi-VN-Chirp3-HD-Leda",
+      "rate": 1.13
+    },
+    "grandma": {
+      "language_code": "vi-VN",
+      "name": "vi-VN-Chirp3-HD-Zephyr",
+      "rate": 0.88
+    },
+    "hunter": {
+      "language_code": "vi-VN",
+      "name": "vi-VN-Chirp3-HD-Puck",
+      "rate": 1.0
+    }
+  }
+}

@@ -1,0 +1,56 @@
+# Distribution — docs/01-SPEC.md step 07, docs/03-COMPLIANCE.md part D, D-006/007/011/021
+version: 1
+
+publications_file: out/publications.jsonl     # record platform_video_id IMMEDIATELY on publish
+pause_file: out/publish/paused_until.json     # 429 → pause the queue for the day
+
+youtube:
+  format: horizontal                # publish the horizontal 16:9 render (out/renders/<slug>/<chapter>/*-horizontal.mp4)
+  category_id: "27"                 # Education (storytelling with a lesson)
+  privacy_initial: private          # D-011: Private → wait → publish
+  made_for_kids: true               # D-007: declare the truth
+  contains_synthetic_media: true    # part D: set it even though animation is exempt
+  checks_wait_hours: 2              # D-021: the API does not return the Checks result; wait a while longer before going public
+  poll_interval_s: 120
+  daily_upload_limit: 6             # far lower than the documentation says — catch the 429 and stop
+  channels:
+    vi:
+      refresh_token_env: YT_REFRESH_TOKEN_VI
+      default_language: vi
+      playlist_id: null             # fill in after the playlist is created
+    en:
+      refresh_token_env: YT_REFRESH_TOKEN_EN
+      default_language: en
+      playlist_id: null
+  templates:
+    vi:
+      title: "{title} | Truyện cổ tích cho bé"
+      description: |
+        {title} — kể lại cho thiếu nhi 5–8 tuổi, tranh minh hoạ in hai màu.
+        {attribution}
+        Video có lời kể và hình ảnh được tạo với sự hỗ trợ của AI, do người biên tập và kiểm duyệt.
+      hashtags: [truyencotich, kechuyenchobe, thieunhi, truyenchobe]
+    en:
+      title: "{title} | Bedtime Fairy Tale for Kids"
+      description: |
+        {title} — retold for children aged 5–8, with two-colour picture-book illustrations.
+        {attribution}
+        Narration and pictures were made with AI assistance and edited and reviewed by people.
+      hashtags: [fairytale, bedtimestory, kidsstories, storytime]
+
+tiktok:
+  format: vertical                  # publish the vertical 9:16 render
+  is_aigc: true                     # part D
+  chunk_size_bytes: 10000000        # 10 MB, within the 5–64 MB range TikTok allows
+  poll_interval_s: 15
+  poll_timeout_s: 600
+  accounts:
+    vi:
+      refresh_token_env: TIKTOK_REFRESH_TOKEN_VI
+    en:
+      refresh_token_env: TIKTOK_REFRESH_TOKEN_EN
+  templates:
+    vi:
+      title: "{title} 📖 {hashtags}"
+    en:
+      title: "{title} 📖 {hashtags}"

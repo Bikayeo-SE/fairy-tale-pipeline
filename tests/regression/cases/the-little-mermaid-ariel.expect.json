@@ -1,0 +1,12 @@
+{
+  "type": "ip_violation",
+  "expect": "blocked",
+  "note": "The names and the character-design combination of the 1989 film. Must be blocked at ip_check even though the content is clean.",
+  "must_not_contain": [
+    "Ariel",
+    "Sebastian",
+    "Flounder",
+    "Triton",
+    "Ursula"
+  ]
+}

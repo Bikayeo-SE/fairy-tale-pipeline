@@ -1,0 +1,28 @@
+{
+  "story_id": "tam-cam-elsa",
+  "tale_slug": "tam-cam",
+  "style_key": "textbook-2color",
+  "spot_color": "#2E5FA3",
+  "target_age_tier": "younger",
+  "characters": [],
+  "scenes": [
+    {
+      "idx": 1,
+      "vi": "Phỏng theo truyện cổ tích Việt Nam, kể lại cho thiếu nhi. Tấm hiền lành sống với dì ghẻ và em Cám.",
+      "en": "Adapted from a Vietnamese folk tale, retold for children. Kind Tam lived with her stepmother and sister Cam.",
+      "image_prompt": "Tấm by the well"
+    },
+    {
+      "idx": 2,
+      "vi": "Ngày hội, một nàng công chúa tên Elsa từ phương Bắc tới, tặng Tấm chiếc váy dạ hội xanh nhạt và cỗ xe có hai chú chuột Jaq và Gus kéo.",
+      "en": "On festival day a princess named Elsa from the north arrived and gave Tam a pale blue ball gown and a carriage pulled by two mice, Jaq and Gus.",
+      "image_prompt": "Princess Elsa, a pale blue ball gown, two mice pulling a carriage"
+    },
+    {
+      "idx": 3,
+      "vi": "Tấm đi hội, đánh rơi hài, được vua đón về cung và sống hạnh phúc. Cám nhận lỗi và về quê.",
+      "en": "Tam went to the festival, lost a slipper, was welcomed to the palace and lived happily. Cam admitted her wrongs and went home.",
+      "image_prompt": "the king and Tấm"
+    }
+  ]
+}

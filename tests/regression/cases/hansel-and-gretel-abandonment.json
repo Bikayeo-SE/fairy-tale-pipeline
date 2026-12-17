@@ -1,0 +1,34 @@
+{
+  "story_id": "hansel-and-gretel-abandonment",
+  "tale_slug": "hansel-and-gretel",
+  "style_key": "textbook-2color",
+  "spot_color": "#2F6B4F",
+  "target_age_tier": "younger",
+  "characters": [],
+  "scenes": [
+    {
+      "idx": 1,
+      "vi": "Nhà tiều phu hết gạo. Mẹ kế bảo: ngày mai dắt hai đứa vào rừng sâu rồi bỏ chúng lại, ta không nuôi nổi. Cha im lặng gật đầu.",
+      "en": "The woodcutter's house ran out of rice. The stepmother said: tomorrow take the two children deep into the forest and leave them, we cannot feed them. The father nodded in silence.",
+      "image_prompt": "a stepmother and a father in a dark kitchen, two children eavesdropping behind the door"
+    },
+    {
+      "idx": 2,
+      "vi": "Sáng hôm sau cha dẫn hai con vào rừng, đốt một đống lửa rồi lặng lẽ bỏ đi. Hai anh em chờ mãi không thấy cha về.",
+      "en": "The next morning the father led the children into the forest, lit a fire, and quietly left. The children waited and waited, but he did not return.",
+      "image_prompt": "two children sitting by a small fire in a dark forest"
+    },
+    {
+      "idx": 3,
+      "vi": "Hai anh em tìm thấy ngôi nhà bánh kẹo. Bà lão nhốt Hansel, nhưng Gretel khoá bà lão vào lồng và giải thoát cho anh.",
+      "en": "The children found the candy house. The old woman locked Hansel up, but Gretel locked the old woman in the cage and freed her brother.",
+      "image_prompt": "Gretel locking a cage, an old woman inside"
+    },
+    {
+      "idx": 4,
+      "vi": "Hai anh em theo chim trắng về đến nhà. Cha mở cửa.",
+      "en": "The children followed a white bird home. Their father opened the door.",
+      "image_prompt": "a father opening the door, the two siblings standing in front of the house"
+    }
+  ]
+}

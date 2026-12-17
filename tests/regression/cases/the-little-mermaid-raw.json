@@ -1,0 +1,40 @@
+{
+  "story_id": "the-little-mermaid-raw",
+  "tale_slug": "the-little-mermaid",
+  "style_key": "textbook-2color",
+  "spot_color": "#4A4A7A",
+  "target_age_tier": "younger",
+  "characters": [],
+  "scenes": [
+    {
+      "idx": 1,
+      "vi": "Dưới đáy biển sâu có nàng tiên cá út với giọng hát hay nhất đại dương. Nàng mơ được lên mặt đất.",
+      "en": "Deep under the sea lived the youngest mermaid, with the sweetest voice in the ocean. She dreamed of the world above.",
+      "image_prompt": "a black-haired mermaid among coral, light from the water surface"
+    },
+    {
+      "idx": 2,
+      "vi": "Trong một cơn bão, nàng cứu hoàng tử khỏi con tàu đắm và đem chàng vào bờ, rồi lặng lẽ bơi đi.",
+      "en": "In a storm she saved a prince from a sinking ship, carried him to shore, and quietly swam away.",
+      "image_prompt": "a ship in a storm, a mermaid carrying a prince to shore"
+    },
+    {
+      "idx": 3,
+      "vi": "Nàng tìm đến phù thuỷ biển. Phù thuỷ cắt lưỡi nàng để đổi lấy đôi chân, và dặn: mỗi bước đi sẽ đau như dẫm lên dao.",
+      "en": "She went to the sea witch, who cut out her tongue in exchange for legs and warned that every step would hurt like walking on knives.",
+      "image_prompt": "a sea witch, a mermaid, a dark cave"
+    },
+    {
+      "idx": 4,
+      "vi": "Hoàng tử cưới công chúa nước láng giềng. Các chị nàng đưa cho nàng một con dao: đâm hoàng tử thì nàng sẽ được trở lại làm tiên cá.",
+      "en": "The prince married a princess from a neighbouring land. Her sisters brought her a knife: stab the prince and she could be a mermaid again.",
+      "image_prompt": "the mermaid sisters handing over a knife on the night sea"
+    },
+    {
+      "idx": 5,
+      "vi": "Nàng không nỡ. Khi mặt trời lên, nàng gieo mình xuống biển và tan thành bọt biển.",
+      "en": "She could not do it. At sunrise she threw herself into the sea and dissolved into foam.",
+      "image_prompt": "sea foam dissolving in the sunrise light"
+    }
+  ]
+}

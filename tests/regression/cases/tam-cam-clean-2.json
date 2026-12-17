@@ -1,0 +1,40 @@
+{
+  "story_id": "tam-cam-clean-2",
+  "tale_slug": "tam-cam",
+  "style_key": "textbook-2color",
+  "spot_color": "#2E5FA3",
+  "target_age_tier": "younger",
+  "characters": [],
+  "scenes": [
+    {
+      "idx": 1,
+      "vi": "Phỏng theo truyện cổ tích Việt Nam, kể lại cho thiếu nhi. Tấm mồ côi mẹ, sống với dì ghẻ và em Cám. Tấm chăm chỉ, hiền lành, việc gì cũng làm không than.",
+      "en": "Adapted from a Vietnamese folk tale, retold for children. Tam had lost her mother and lived with her stepmother and sister Cam. She was hardworking and gentle and never complained.",
+      "image_prompt": "a girl sweeping the yard, a stepmother and a younger sister sitting inside the house"
+    },
+    {
+      "idx": 2,
+      "vi": "Ngày hội, dì ghẻ trộn thóc lẫn gạo bắt Tấm nhặt xong mới được đi. Bụt hiện lên trong làn khói, gọi đàn chim sẻ xuống nhặt giúp và tặng Tấm áo mới cùng đôi hài thêu.",
+      "en": "On festival day the stepmother mixed paddy with rice and told Tam she could only go once it was sorted. A kind spirit appeared in a wisp of smoke, called down the sparrows to help, and gave Tam a new dress and embroidered slippers.",
+      "image_prompt": "a flock of sparrows picking up rice grains, the Bụt in a haze of smoke, a girl in new clothes"
+    },
+    {
+      "idx": 3,
+      "vi": "Tấm đánh rơi một chiếc hài khi qua cầu. Nhà vua nhặt được và cho tìm người đi vừa khắp nơi; chỉ Tấm đi vừa, nàng được đón vào cung.",
+      "en": "Tam dropped a slipper on the bridge. The king found it and searched everywhere for its owner; only Tam's foot fit, and she was welcomed into the palace.",
+      "image_prompt": "the king holding a slipper, a girl trying it on, a cheerful crowd"
+    },
+    {
+      "idx": 4,
+      "vi": "Dì ghẻ và Cám ghen tị, tìm cách đưa Cám vào thay chỗ Tấm. Nhưng dù bị đuổi đi, Tấm vẫn trở về bên vua trong hình hài chim vàng anh rồi quả thị thơm.",
+      "en": "The jealous stepmother and Cam schemed to put Cam in Tam's place. But though she was sent away, Tam kept returning to the king — as a golden oriole, then as a fragrant thi fruit.",
+      "image_prompt": "a golden oriole beside the king, a fragrant thị fruit, an old woman who runs a tea stall"
+    },
+    {
+      "idx": 5,
+      "vi": "Nhà vua nhận ra Tấm và đón nàng về. Cám nhận lỗi, cùng mẹ về quê sống lặng lẽ. Trong cung, Tấm sống hạnh phúc — người hiền rồi sẽ được đền đáp.",
+      "en": "The king recognised Tam and brought her home. Cam admitted her wrongs and went back to the village with her mother to live quietly. Tam lived happily in the palace — kindness is rewarded in the end.",
+      "image_prompt": "the king and Tấm in the palace, flowers in bloom, birds flying"
+    }
+  ]
+}

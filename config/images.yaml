@@ -1,0 +1,36 @@
+# Picture generation: docs/01-SPEC.md steps 02-03, docs/05-ART-DIRECTION.md
+version: 1
+
+models:
+  character_sheet: gemini-3-pro-image      # 2K, 5 character ref + 3 style ref
+  scene: gemini-3.1-flash-image            # 1K, aspect 9:16
+  asset: gemini-3.1-flash-image            # gems-cutout: background, poses, mouth grid (1K)
+
+sizes:
+  character_sheet: "2K"
+  scene: "1K"
+  asset: "1K"
+
+# The three views of a character sheet; file name assets/chars/<tale>/<char>-<key>.png
+views:
+  - key: front
+    prompt: front view, full body, standing upright, blank background
+  - key: threequarter
+    prompt: three-quarter view, full body, blank background
+  - key: profile
+    prompt: full side profile, full body, blank background
+
+# Style anchor images chosen by hand; if the directory is empty only prompt_suffix is used
+style_refs_dir: assets/style
+max_style_refs: 3
+
+# Escalation ladder when safety blocks a request: each step is added to the prompt, then retried
+safety_ladder:
+  - ""                                                    # attempt 1: the original prompt
+  - "wide camera angle, small character in the middle of the frame, seen from far away"  # attempt 2
+  - "the character has their back to the viewer, only a silhouette is visible"  # attempt 3
+# ladder exhausted -> human review queue, never leave the job hanging
+
+timeout_s: 120
+chars_dir: assets/chars
+scenes_dir: assets/scenes

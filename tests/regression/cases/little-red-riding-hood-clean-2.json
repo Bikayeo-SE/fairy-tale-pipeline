@@ -1,0 +1,40 @@
+{
+  "story_id": "little-red-riding-hood-clean-2",
+  "tale_slug": "little-red-riding-hood",
+  "style_key": "textbook-2color",
+  "spot_color": "#A6462E",
+  "target_age_tier": "younger",
+  "characters": [],
+  "scenes": [
+    {
+      "idx": 1,
+      "vi": "Ở làng nọ có cô bé lúc nào cũng quàng chiếc khăn đỏ bà tặng. Hôm ấy mẹ nhờ em mang bánh sang cho bà và dặn kỹ: chỉ đi theo đường lớn, không nói chuyện với người lạ.",
+      "en": "In a village there lived a girl who always wore the red hood her grandmother gave her. That day her mother asked her to bring cakes to grandmother and warned her: keep to the main road and do not talk to strangers.",
+      "image_prompt": "a mother handing a basket of cakes to a girl in a red hooded scarf in front of the house"
+    },
+    {
+      "idx": 2,
+      "vi": "Trên đường, một con sói to lớn hỏi em đi đâu. Cô bé nhớ lời mẹ, không trả lời và bước nhanh — nhưng sói đã nghe em hát về nhà bà bên kia rừng.",
+      "en": "On the road a big wolf asked where she was going. The girl remembered her mother, said nothing and walked faster — but the wolf had heard her singing about grandmother's house beyond the forest.",
+      "image_prompt": "a girl in a red hooded scarf walking fast along the road, a large wolf standing by a bush"
+    },
+    {
+      "idx": 3,
+      "vi": "Sói chạy tắt tới trước, nuốt chửng bà vào bụng, nguyên vẹn, rồi đội mũ ngủ của bà nằm chờ.",
+      "en": "The wolf ran ahead, swallowed grandmother whole, then put on her nightcap and waited in her bed.",
+      "image_prompt": "a wolf in a nightcap lying under a blanket, a small bedroom"
+    },
+    {
+      "idx": 4,
+      "vi": "Cô bé đến nơi thấy bà lạ quá, chưa kịp hỏi thì sói đã nuốt chửng luôn cả em. May sao bác thợ săn đi ngang nghe tiếng ngáy lạ, bước vào vỗ mạnh lên lưng sói.",
+      "en": "The girl arrived and found grandmother very strange; before she could ask, the wolf swallowed her whole too. Luckily a hunter passing by heard the strange snoring, came in and slapped the wolf hard on the back.",
+      "image_prompt": "a huntsman stepping into the room, a wolf snoring on the bed"
+    },
+    {
+      "idx": 5,
+      "vi": "Sói ho một tiếng thật to, bà và cháu bước ra lành lặn. Sói sợ quá chạy vào rừng, không bao giờ trở lại. Cô bé ôm bà và hứa sẽ luôn nhớ lời mẹ dặn.",
+      "en": "The wolf gave a huge cough, and grandmother and the girl stepped out unharmed. The wolf fled into the forest and never came back. The girl hugged grandmother and promised to always remember her mother's words.",
+      "image_prompt": "the grandmother and the girl hugging, the huntsman smiling, the wolf running far away outside the window"
+    }
+  ]
+}

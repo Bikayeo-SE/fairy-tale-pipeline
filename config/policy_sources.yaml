@@ -1,0 +1,86 @@
+# Sources for policy monitoring — see docs/03-COMPLIANCE.md
+# NOTE: the watcher only detects changes and opens a pending-review item. It does NOT edit the ruleset.
+version: 1
+
+rss:
+  - name: yt_data_api_revisions
+    url: https://developers.google.com/youtube/v3/feeds/data-api-revision-history.xml
+    priority: high
+  - name: yt_api_tos_revisions
+    url: https://developers.google.com/youtube/terms/feeds/api-services-terms-of-service-revision-history.xml
+    priority: high
+  - name: youtube_blog
+    url: https://blog.youtube/rss/
+    priority: medium
+    # The blog posts all sorts of things (Foundry, Capitol Hill...) — measured 2026-09-21: 2/2 new entries were unrelated.
+    # Alert only when the title contains a policy word; other entries are still marked as seen and logged at INFO.
+    keywords: &policy_keywords
+      - policy
+      - policies
+      - guideline
+      - kids
+      - child
+      - minors
+      - teen
+      - under 13
+      - protection
+      - family
+      - safety
+      - monetization
+      - monetisation
+      - ypp
+      - partner program
+      - enforcement
+      - strike
+      - moderation
+      - coppa
+      - ai-generated
+      - synthetic
+      - disclosure
+      - ai label
+
+# The page shows no update date -> we must hash the content after filtering out nav/footer
+html_diff:
+  - name: yt_creator_updates
+    url: https://support.google.com/youtube/answer/9072033
+  - name: tiktok_dev_changelog
+    url: https://developers.tiktok.com/doc/changelog/
+  - name: tiktok_newsroom
+    url: https://newsroom.tiktok.com/
+    note: tried /rss and /feed, both return HTML
+    # The newsroom home page changes with every post — measured 2026-09-21: an alert fired because of a Hispanic Heritage Month post.
+    # Alert only when the changed lines contain a policy word (the same list as youtube_blog).
+    keywords: *policy_keywords
+
+# Pinned policy pages — hash the content, alert on change
+policy_pages:
+  base: https://support.google.com/youtube/answer/
+  ids:
+    2801999:  child safety
+    2802008:  violent or graphic content
+    2802245:  suicide, self-harm, eating disorders
+    2801973:  spam and deceptive practices
+    1311392:  monetisation policy (inauthentic content)
+    14328491: disclosure of altered or synthetic content
+    10938174: YouTube Kids content policy
+    10774223: quality standards for children's content
+    9528076:  identifying content made for kids
+    15447836: how AI labels are displayed
+
+# A real browser is required: a plain fetch returns stale content from 03/2023
+headless_diff:
+  - name: tiktok_community_guidelines
+    url: https://www.tiktok.com/community-guidelines/en/
+  - name: tiktok_youth_safety
+    url: https://www.tiktok.com/community-guidelines/en/youth-safety
+
+blocked:
+  - url: https://www.youtube.com/feeds/videos.xml
+    reason: forbidden by robots.txt — use the Data API playlistItems.list instead
+  - url: https://www.tiktok.com/community-guidelines/en/changelog
+    reason: forbidden by robots.txt
+  - url: https://support.tiktok.com/
+    reason: SPA returns an empty body
+
+schedule: "0 7 * * *"     # 07:00 Vietnam time
+on_change: open_review     # NEVER set this to auto_apply

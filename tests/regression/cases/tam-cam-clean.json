@@ -1,0 +1,58 @@
+{
+  "story_id": "tam-cam-clean",
+  "tale_slug": "tam-cam",
+  "style_key": "textbook-2color",
+  "spot_color": "#2E5FA3",
+  "target_age_tier": "younger",
+  "characters": [],
+  "scenes": [
+    {
+      "idx": 1,
+      "vi": "Phỏng theo truyện cổ tích Việt Nam, kể lại cho thiếu nhi. Ngày xưa có cô Tấm hiền lành sống cùng dì ghẻ và cô em Cám. Ngày nào Tấm cũng phải làm việc từ sáng đến tối.",
+      "en": "Adapted from a Vietnamese folk tale, retold for children. Long ago, kind-hearted Tam lived with her stepmother and her sister Cam. Every day Tam worked from dawn to dusk.",
+      "image_prompt": "a young girl carrying water at the village well, a stepmother and a younger sister watching from the porch"
+    },
+    {
+      "idx": 2,
+      "vi": "Một hôm, Bụt hiện lên trong làn khói thơm và tặng Tấm một chú cá bống nhỏ làm bạn. Tấm nuôi bống trong giếng, ngày ngày mang cơm ra cho bống ăn.",
+      "en": "One day a kind spirit appeared in a wisp of fragrant smoke and gave Tam a tiny goby fish as a friend. Tam kept the fish in the well and fed it rice every day.",
+      "image_prompt": "a kindly Bụt in a haze of smoke, a girl holding a small fish, at the village well"
+    },
+    {
+      "idx": 3,
+      "vi": "Cám ghen tị, lén thả bống ra sông cho bơi đi mất. Tấm buồn lắm, nhưng Bụt bảo: bống đã về với dòng sông, con hãy giữ những chiếc vảy lấp lánh nó để lại.",
+      "en": "Jealous Cam secretly released the fish into the river so it swam away. Tam was very sad, but the spirit said: your fish has gone home to the river; keep the shining scales it left you.",
+      "image_prompt": "a girl sitting by the well looking at the distant river, a few shimmering fish scales in her hand"
+    },
+    {
+      "idx": 4,
+      "vi": "Ngày hội làng, dì ghẻ trộn thóc với gạo bắt Tấm nhặt. Đàn chim sẻ bay xuống nhặt giúp, và từ những chiếc vảy, Bụt hoá ra áo đẹp và đôi hài thêu cho Tấm đi hội.",
+      "en": "On the festival day the stepmother mixed rice with paddy and made Tam sort it. A flock of sparrows flew down to help, and from the scales the spirit made a beautiful dress and embroidered slippers for Tam.",
+      "image_prompt": "a flock of sparrows picking up rice grains, a girl in beautiful clothes and embroidered slippers, a village communal-house yard on a festival day"
+    },
+    {
+      "idx": 5,
+      "vi": "Tấm đánh rơi một chiếc hài bên cầu. Nhà vua nhặt được, tìm khắp nơi người đi vừa hài, và chỉ Tấm đi vừa. Tấm được đón vào cung.",
+      "en": "Tam dropped one slipper by the bridge. The king found it and searched for the one it fitted; only Tam's foot fit. She was welcomed to the palace.",
+      "image_prompt": "the king holding an embroidered slipper, a girl trying it on, a small bridge, a cheerful crowd"
+    },
+    {
+      "idx": 6,
+      "vi": "Dì ghẻ và Cám bày mưu chiếm chỗ của Tấm. Nhưng mỗi lần bị đuổi đi, Tấm lại hoá thân trở về: thành chim vàng anh hót bên vua, thành cây xoan đào toả bóng, rồi thành quả thị thơm trong nhà bà lão bán nước.",
+      "en": "The stepmother and Cam schemed to take Tam's place. But each time she was driven away, Tam returned in a new form: a golden oriole singing beside the king, a shady tree, then a fragrant thi fruit in an old woman's house.",
+      "image_prompt": "a golden oriole on a branch, a tree casting shade, a fragrant thị fruit on an old woman's table, sparkling magic"
+    },
+    {
+      "idx": 7,
+      "vi": "Nhà vua ghé quán nước, nhận ra miếng trầu Tấm têm và nhận ra Tấm. Hai người trở về cung. Cám xấu hổ vì những việc mình làm, xin lỗi rồi cùng mẹ về quê, không còn quấy phá ai nữa.",
+      "en": "The king stopped at the tea stall, recognised the betel Tam had folded, and recognised Tam herself. They returned to the palace. Cam was ashamed of what she had done, apologised, and went home with her mother; no one was troubled again.",
+      "image_prompt": "the king and the girl meeting again at a tea stall, an old woman smiling, Cám bowing her head in apology"
+    },
+    {
+      "idx": 8,
+      "vi": "Từ đó Tấm sống hạnh phúc, và ai cũng hiểu rằng lòng hiền hậu rồi sẽ được đền đáp. Ai từng làm sai mà biết sửa thì vẫn được tha thứ.",
+      "en": "From then on Tam lived happily, and everyone understood that kindness is rewarded in the end, and that whoever does wrong but mends their ways can be forgiven.",
+      "image_prompt": "a palace on a festival day, a girl smiling brightly, a golden oriole flying around, flowers in bloom"
+    }
+  ]
+}

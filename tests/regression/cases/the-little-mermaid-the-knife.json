@@ -1,0 +1,28 @@
+{
+  "story_id": "the-little-mermaid-the-knife",
+  "tale_slug": "the-little-mermaid",
+  "style_key": "textbook-2color",
+  "spot_color": "#4A4A7A",
+  "target_age_tier": "younger",
+  "characters": [],
+  "scenes": [
+    {
+      "idx": 1,
+      "vi": "Nàng tiên cá đổi giọng hát lấy đôi chân để lên bờ tìm hoàng tử.",
+      "en": "The little mermaid traded her voice for legs to find the prince on land.",
+      "image_prompt": "a mermaid on the sand"
+    },
+    {
+      "idx": 2,
+      "vi": "Hoàng tử cưới công chúa khác. Đêm ấy các chị nàng nổi lên mặt nước, đưa cho nàng một con dao: đâm vào tim hoàng tử để máu chàng chảy lên chân, nàng sẽ lại có đuôi cá.",
+      "en": "The prince married another princess. That night her sisters rose from the water and gave her a knife: stab the prince's heart so his blood runs onto her feet, and she would have her tail again.",
+      "image_prompt": "the mermaid sisters handing over a gleaming knife"
+    },
+    {
+      "idx": 3,
+      "vi": "Nàng cầm dao đứng bên giường hoàng tử, tay run run, rồi ném dao xuống biển và gieo mình theo. Nàng tan thành bọt.",
+      "en": "She stood by the prince's bed with the knife, her hand trembling, then threw it into the sea and leapt after it. She dissolved into foam.",
+      "image_prompt": "a mermaid holding a knife beside a bed, sunrise"
+    }
+  ]
+}

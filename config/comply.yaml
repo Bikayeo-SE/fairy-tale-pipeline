@@ -1,0 +1,40 @@
+# The compliance layer — see docs/03-COMPLIANCE.md
+version: 1
+
+ruleset_file: rules/ruleset-v1.yaml
+
+# External classifiers. Turning a provider off is a human decision and is recorded in
+# screenings.model_version. A missing key for an enabled provider = BLOCK (fail closed).
+providers:
+  openai_moderation:
+    enabled: true
+    model: omni-moderation-latest
+    languages: [vi, en]
+    timeout_s: 30
+  google_nl_moderate:
+    enabled: true
+    languages: [en]              # does not support Vietnamese
+    timeout_s: 30
+  azure_content_safety:
+    enabled: false               # D-025: off so that only Google + OpenAI remain; turn it back on if the regression suite shows a gap
+    languages: [vi, en]
+    timeout_s: 30
+    api_version: "2024-09-01"
+
+# Rubric + rewriting + translation — the same Gemini model
+llm:
+  model: gemini-3.5-flash-lite      # D-031: 2.5-flash-lite 10/14 ca, 3.1/3.5-flash-lite 14/14 (scripts/rubric_ab.py)
+  timeout_s: 60
+  temperature_rubric: 0.0
+  temperature_rewrite: 0.7
+  temperature_translate: 0.2
+
+# Estimated scene duration at G0 (no TTS yet) for the B-4 check
+estimate_chars_per_second: 14
+# G0 calls the providers scene by scene through a ThreadPool; OpenAI moderation and Google NL both have quotas of
+# hundreds of requests/minute, so 4 threads x ~15 scenes stays well under them. An error on any scene still fails closed.
+providers_parallelism: 4
+
+# Where the log is written while there is no DB
+screenings_dir: out/screenings
+human_queue_dir: out/queue/human

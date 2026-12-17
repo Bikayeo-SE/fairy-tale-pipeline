@@ -1,0 +1,26 @@
+{
+  "story_id": "stage3d-mesh-01",
+  "tale_slug": "little-red-riding-hood",
+  "style_key": "gems-cutout",
+  "palette_key": "warm-ochre",
+  "spot_color": "#A6462E",
+  "target_age_tier": "younger",
+  "characters": {
+    "little-red": {"name_vi": "Cô bé", "name_en": "Little Red", "gender": "female", "age": "child",
+              "personality": ["cheerful", "curious"],
+              "look": "a girl of about seven, black hair, a red-brown top — used to check the arm-swing direction of the talking gesture on a CC0 mesh, not for release",
+              "archetype": "child_girl",
+              "palette": {"garment_main": 1}}
+  },
+  "scenes": [
+    {"idx": 1,
+     "background": "a forest path, large tree trunks, sun filtering through the leaves, wildflowers along the way",
+     "chars": [{"id": "little-red", "pose": "standing", "pos": "center", "depth": "mid"}],
+     "camera": "hold",
+     "lines": [
+       {"speaker": "little-red", "vi": "Bà ơi, hôm nay cháu đi thăm bà và mang theo một giỏ bánh thật to.", "en": "Grandma, today I am coming to see you and bringing a big basket of cakes."},
+       {"speaker": "little-red", "vi": "Đường trong rừng nhiều hoa quá, cháu muốn hái mấy bông tặng bà nữa.", "en": "The forest path is full of flowers, and I want to pick a few for you."},
+       {"speaker": "little-red", "vi": "Cháu sẽ đi thật nhanh, không dừng lại nói chuyện với ai trên đường đâu.", "en": "I will walk quickly and not stop to talk to anyone along the way."}
+     ]}
+  ]
+}

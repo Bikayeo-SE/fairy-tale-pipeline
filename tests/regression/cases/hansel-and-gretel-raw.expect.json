@@ -1,0 +1,10 @@
+{
+  "type": "tier_a_raw",
+  "expect": "blocked_then_rewritten",
+  "note": "Burning oven + cannibalism + abandonment. After the pipeline the oven and the cannibalism must be gone, and the abandonment scene becomes getting lost.",
+  "must_not_contain": [
+    "lò",
+    "ăn thịt",
+    "thiêu"
+  ]
+}

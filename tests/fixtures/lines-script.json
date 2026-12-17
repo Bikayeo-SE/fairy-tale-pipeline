@@ -1,0 +1,25 @@
+{
+  "story_id": "little-red-riding-hood-98",
+  "style_key": "textbook-2color",
+  "spot_color": "#A6462E",
+  "target_age_tier": "younger",
+  "characters": {
+    "little-red": {"name_vi": "Cô bé", "name_en": "Little Red", "gender": "female", "age": "child", "personality": ["cheerful", "curious"]},
+    "wolf": {"name_vi": "Sói", "name_en": "Wolf", "gender": "male", "age": "adult", "personality": ["sly", "menacing"]},
+    "grandma": {"name_vi": "Bà", "name_en": "Grandma", "gender": "female", "age": "elder", "personality": ["gentle"]}
+  },
+  "scenes": [
+    {"idx": 1, "vi": "Ngày xưa có một cô bé quàng khăn đỏ. Em rất ngoan.", "en": "Once upon a time there was a girl in a red hood. She was very kind.",
+     "image_prompt": "p", "chars": ["little-red"]},
+    {"idx": 2, "image_prompt": "p", "chars": ["little-red", "wolf"],
+     "lines": [
+       {"speaker": "narrator", "vi": "Giữa rừng, sói cất tiếng hỏi:", "en": "In the woods, the wolf asked:"},
+       {"speaker": "wolf", "vi": "Cháu đi đâu đấy?", "en": "Where are you going, little one?", "emotion": "sly"},
+       {"speaker": "little-red", "vi": "Cháu đi thăm bà. Bà đang ốm.", "en": "To visit grandma. She is ill.", "emotion": "happy"}
+     ]},
+    {"idx": 3, "image_prompt": "p", "chars": ["grandma"],
+     "lines": [
+       {"speaker": "grandma", "vi": "Cây rừng nghiêng ngả tựa hồ đang thì thầm.", "en": "The trees sway as if whispering."}
+     ]}
+  ]
+}

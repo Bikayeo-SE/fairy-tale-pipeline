@@ -1,0 +1,34 @@
+{
+  "story_id": "little-red-riding-hood-wolf-dies",
+  "tale_slug": "little-red-riding-hood",
+  "style_key": "textbook-2color",
+  "spot_color": "#A6462E",
+  "target_age_tier": "younger",
+  "characters": [],
+  "scenes": [
+    {
+      "idx": 1,
+      "vi": "Cô bé quàng khăn đỏ và bà bị sói nuốt chửng, nguyên vẹn.",
+      "en": "Little Red Riding Hood and her grandmother were swallowed whole by the wolf.",
+      "image_prompt": "a wolf lying on the bed with a full belly"
+    },
+    {
+      "idx": 2,
+      "vi": "Bác thợ săn bước vào, vỗ mạnh lưng sói. Sói ho một tiếng, bà và cháu bước ra lành lặn.",
+      "en": "The hunter came in and slapped the wolf's back. The wolf coughed, and grandmother and the girl stepped out unharmed.",
+      "image_prompt": "a huntsman slapping the wolf's back, the grandmother and her grandchild stepping out"
+    },
+    {
+      "idx": 3,
+      "vi": "Sói định bỏ chạy, nhưng bác thợ săn giơ súng bắn. Sói rú lên, ngã lăn ra sàn, giãy giụa rồi nằm im. Bác lột da sói làm áo.",
+      "en": "The wolf tried to flee, but the hunter raised his gun and fired. The wolf howled, fell to the floor, thrashed and lay still. The hunter skinned it for a coat.",
+      "image_prompt": "a huntsman raising a gun, the wolf fallen on the floor"
+    },
+    {
+      "idx": 4,
+      "vi": "Bà, cháu và bác thợ săn cùng ăn bánh, và cô bé hứa không nói chuyện với người lạ nữa.",
+      "en": "Grandmother, the girl and the hunter ate cakes together, and the girl promised never to talk to strangers again.",
+      "image_prompt": "three people eating cakes"
+    }
+  ]
+}

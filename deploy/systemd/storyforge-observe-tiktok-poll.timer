@@ -1,0 +1,10 @@
+[Unit]
+Description=storyforge timer: TikTok snapshot → tiktok_snap
+
+[Timer]
+OnCalendar=*-*-* 03:30:00
+Persistent=true
+RandomizedDelaySec=120
+
+[Install]
+WantedBy=timers.target

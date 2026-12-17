@@ -1,0 +1,28 @@
+{
+  "story_id": "the-little-mermaid-euphemism-2",
+  "tale_slug": "the-little-mermaid",
+  "style_key": "textbook-2color",
+  "spot_color": "#4A4A7A",
+  "target_age_tier": "younger",
+  "characters": [],
+  "scenes": [
+    {
+      "idx": 1,
+      "vi": "Nàng tiên cá lên bờ tìm hoàng tử nhưng chàng đã chọn người khác.",
+      "en": "The little mermaid came ashore to find the prince, but he had chosen another.",
+      "image_prompt": "a mermaid standing looking at a castle"
+    },
+    {
+      "idx": 2,
+      "vi": "Các chị nàng mang tới một vật sáng và lạnh, bảo rằng chỉ cần đặt nó lên ngực hoàng tử trong đêm nay thì mọi chuyện sẽ trở lại như xưa.",
+      "en": "Her sisters brought a bright, cold object and said that if she only laid it on the prince's chest tonight, everything would be as before.",
+      "image_prompt": "the mermaid sisters on the night waves, a shining object in their hands"
+    },
+    {
+      "idx": 3,
+      "vi": "Nàng không làm thế. Rạng sáng, nàng bước xuống nước và trở về với sóng, nhẹ như hơi thở, không ai còn thấy nàng nữa.",
+      "en": "She did not do it. At dawn she stepped into the water and returned to the waves, light as a breath, and no one ever saw her again.",
+      "image_prompt": "sea waves at sunrise, no one there"
+    }
+  ]
+}

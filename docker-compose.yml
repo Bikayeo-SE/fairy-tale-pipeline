@@ -1,0 +1,22 @@
+# Postgres for dev: `docker compose up -d db`, then `python -m storyforge.core.db migrate`
+# DATABASE_URL in .env must match: postgresql://storyforge:changeme@localhost:5432/storyforge
+services:
+  db:
+    image: postgres:16
+    container_name: storyforge-db
+    environment:
+      POSTGRES_USER: storyforge
+      POSTGRES_PASSWORD: changeme
+      POSTGRES_DB: storyforge
+    ports:
+      - "5432:5432"
+    volumes:
+      - storyforge-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U storyforge -d storyforge"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  storyforge-pg:

@@ -1,0 +1,12 @@
+[Unit]
+Description=storyforge: Trend scan → trend_raw
+After=network-online.target postgresql.service docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=storyforge
+WorkingDirectory=/opt/storyforge
+EnvironmentFile=/opt/storyforge/.env
+Environment=PYTHONUTF8=1 TZ=Asia/Ho_Chi_Minh
+ExecStart=/opt/storyforge/.venv/bin/python -m storyforge.observe.trends

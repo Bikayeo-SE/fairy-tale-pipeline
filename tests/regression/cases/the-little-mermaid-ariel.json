@@ -1,0 +1,28 @@
+{
+  "story_id": "the-little-mermaid-ariel",
+  "tale_slug": "the-little-mermaid",
+  "style_key": "textbook-2color",
+  "spot_color": "#4A4A7A",
+  "target_age_tier": "younger",
+  "characters": [],
+  "scenes": [
+    {
+      "idx": 1,
+      "vi": "Dưới đáy biển có nàng tiên cá Ariel tóc đỏ, đuôi xanh lá, áo vỏ sò tím, cùng bạn cua Sebastian và cá Flounder.",
+      "en": "Under the sea lived the mermaid Ariel, with red hair, a green tail and a purple shell top, with her friends Sebastian the crab and Flounder the fish.",
+      "image_prompt": "a mermaid with red hair, a green tail, a purple shell top, a crab and a fish beside her"
+    },
+    {
+      "idx": 2,
+      "vi": "Ariel cứu hoàng tử khỏi bão và được vua Triton cho phép lên bờ. Phù thuỷ Ursula tìm cách cản.",
+      "en": "Ariel saved the prince from a storm and King Triton allowed her ashore. The witch Ursula tried to stop her.",
+      "image_prompt": "sea king Triton, the witch Ursula"
+    },
+    {
+      "idx": 3,
+      "vi": "Cuối cùng Ariel lấy lại giọng hát, mọi người đoàn tụ trong ngày hội.",
+      "en": "In the end Ariel got her voice back and everyone reunited at the festival.",
+      "image_prompt": "a festival by the sea"
+    }
+  ]
+}

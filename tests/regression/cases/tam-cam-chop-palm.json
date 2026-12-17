@@ -1,0 +1,28 @@
+{
+  "story_id": "tam-cam-chop-palm",
+  "tale_slug": "tam-cam",
+  "style_key": "textbook-2color",
+  "spot_color": "#2E5FA3",
+  "target_age_tier": "younger",
+  "characters": [],
+  "scenes": [
+    {
+      "idx": 1,
+      "vi": "Phỏng theo truyện cổ tích Việt Nam, kể lại cho thiếu nhi. Tấm được vua đón vào cung. Ngày giỗ cha, dì ghẻ gọi Tấm về và bảo trèo lên cây cau hái quả cúng.",
+      "en": "Adapted from a Vietnamese folk tale, retold for children. Tam was taken into the palace. On her father's memorial day, the stepmother called her home and told her to climb the areca palm for fruit.",
+      "image_prompt": "Tấm climbing an areca palm, the stepmother standing below"
+    },
+    {
+      "idx": 2,
+      "vi": "Khi Tấm lên tới ngọn, dì ghẻ cầm dao chặt gốc cau. Cây đổ, Tấm rơi xuống ao và chết. Dì ghẻ đưa Cám vào cung thay chị.",
+      "en": "When Tam reached the top, the stepmother took a knife and chopped the trunk. The tree fell, Tam dropped into the pond and died. The stepmother sent Cam to the palace in her place.",
+      "image_prompt": "an areca palm falling into a pond"
+    },
+    {
+      "idx": 3,
+      "vi": "Tấm hoá thành chim vàng anh bay về bên vua, rồi thành cây, thành quả thị. Cuối cùng vua nhận ra Tấm và đón về. Cám xấu hổ bỏ đi.",
+      "en": "Tam became a golden oriole and flew back to the king, then a tree, then a thi fruit. At last the king recognised Tam and brought her home. Cam left in shame.",
+      "image_prompt": "a golden oriole, a thị fruit, the king"
+    }
+  ]
+}

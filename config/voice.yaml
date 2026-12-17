@@ -1,0 +1,77 @@
+# Voice-over: see docs/01-SPEC.md step 04, DECISIONS.md D-013 and D-033
+version: 2
+
+provider: google_chirp3_hd
+
+# Chirp 3: HD does not accept SSML. Send plain text one sentence at a time; silences are
+# inserted with ffmpeg when joining the WAVs (D-013). There is no pitch control: age and
+# personality come only from the voice choice + rate.
+
+# Narrator: one fixed voice from start to finish, NOT part of the character pool.
+narrator:
+  vi: {language_code: vi-VN, name: vi-VN-Chirp3-HD-Aoede, rate: 1.0}
+  en: {language_code: en-US, name: en-US-Chirp3-HD-Aoede, rate: 1.0}
+
+# Character voice pool. timbre: light | neutral | deep, assigned after listening, adjust freely.
+cast_pool:
+  vi:
+    - {name: vi-VN-Chirp3-HD-Leda,   gender: female, timbre: light}
+    - {name: vi-VN-Chirp3-HD-Zephyr, gender: female, timbre: light}
+    - {name: vi-VN-Chirp3-HD-Kore,   gender: female, timbre: neutral}
+    - {name: vi-VN-Chirp3-HD-Puck,   gender: male,   timbre: light}
+    - {name: vi-VN-Chirp3-HD-Fenrir, gender: male,   timbre: neutral}
+    - {name: vi-VN-Chirp3-HD-Orus,   gender: male,   timbre: deep}
+    - {name: vi-VN-Chirp3-HD-Charon, gender: male,   timbre: deep}
+  en:
+    - {name: en-US-Chirp3-HD-Leda,   gender: female, timbre: light}
+    - {name: en-US-Chirp3-HD-Zephyr, gender: female, timbre: light}
+    - {name: en-US-Chirp3-HD-Kore,   gender: female, timbre: neutral}
+    - {name: en-US-Chirp3-HD-Puck,   gender: male,   timbre: light}
+    - {name: en-US-Chirp3-HD-Fenrir, gender: male,   timbre: neutral}
+    - {name: en-US-Chirp3-HD-Orus,   gender: male,   timbre: deep}
+    - {name: en-US-Chirp3-HD-Charon, gender: male,   timbre: deep}
+
+# Casting: (gender, age, personality) -> voice + rate. The algorithm is in produce/casting.py.
+casting:
+  age:
+    child: {timbre: light,   rate: 0.08}
+    young: {timbre: neutral, rate: 0.0}
+    adult: {timbre: neutral, rate: 0.0}
+    elder: {timbre: deep,    rate: -0.10}
+  personality:
+    energetic: {rate: 0.05}
+    calm:      {rate: -0.05}
+    menacing:  {timbre: deep, rate: -0.05}
+    sly:       {rate: -0.03}
+    cheerful:  {rate: 0.03}
+    grumpy:    {timbre: deep, rate: -0.03}
+    gentle:    {rate: -0.02}
+    curious:   {rate: 0.02}
+  emotion:                      # per line, changes only the rate
+    neutral: 0.0
+    sly: -0.03
+    scared: 0.06
+    angry: 0.04
+    happy: 0.03
+    sad: -0.05
+  rate_clamp: [0.8, 1.2]
+  reuse_rate_offset: 0.05       # pool exhausted -> reuse a voice, offset the rate to tell them apart
+
+sample_rate_hz: 24000
+
+limits:
+  max_request_bytes: 5000     # BYTES, not characters: Vietnamese is multi-byte
+  requests_per_minute: 200
+
+# Silence inserted when joining sentences (seconds)
+pauses:
+  between_sentences: 0.35
+  between_lines: 0.45         # speaker changes within the same scene
+  between_scenes: 0.8
+  lead_in: 0.5                # silence at the start of the video
+  tail: 1.0                   # silence at the end of the video
+
+# Stub: estimate durations when there is no API key yet
+stub:
+  chars_per_second: 14
+  min_sentence_s: 1.0

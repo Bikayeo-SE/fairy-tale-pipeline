@@ -1,0 +1,18 @@
+# Background music: source, license, rotation. See docs/06-COPYRIGHT.md, the background music section, and D-027.
+version: 1
+
+# Directory holding the music files + a manifest that a HUMAN fills in by hand after downloading
+# (there is no automatic download API without a key). An empty directory or no manifest -> use the sine stub as before.
+dir: assets/music
+manifest: manifest.json
+
+# Valid moods in the manifest. A tale may set `music_mood`
+# to override; otherwise the moods come from target_age_tier below (order = priority).
+moods: [cheerful, gentle, tense]
+mood_by_tier:
+  younger: [cheerful, gentle]
+  older: [gentle, tense]
+
+# Rotation: do not reuse a track that appeared in the last N videos, N =
+# variation_checks.same_music_track_max_streak of the ruleset. When no unused track is left,
+# take the longest-unused one. The choice is deterministic in story_id so a re-render gets the same track.

@@ -1,0 +1,273 @@
+# Content ruleset v1 — see docs/04-CONTENT-RULES.md
+# Only a human edits this file. comply/watcher.py only opens a pending-review item.
+version: 1
+effective_from: 2026-09-15
+approved_by: null          # fill in the approver's name before using in production
+
+# Ceiling: the strictest common denominator of TikTok and YouTube Kids tier 5-8
+target_ceiling:
+  tiktok: [no_visible_blood, no_jump_scares]
+  youtube_kids_tier: younger      # ages 5-8
+default_age_tier: younger
+
+thresholds:
+  azure_severity_block: 2         # lowered from the usual level 4 to 2
+  rubric_block: 2                 # block if any dimension reaches 2/3
+  max_rewrite_attempts: 3
+  fail_closed: true
+  two_key: true                   # block if the classifier OR the rubric says no
+
+# A 9-dimension rubric — no commercial classifier has these dimensions
+rubric_dimensions:
+  - fear_dread                  # monsters, darkness, being hunted, deformity
+  - death_bereavement           # a parent's death, orphanhood, animals dying, funerals
+  - caregiver_cruelty           # abandonment, stepmother, huntsman
+  - concrete_bodily_harm        # the classic Grimm endings
+  - cannibalism
+  - unresolved_peril            # tension left unresolved
+  - imitable_danger             # a real child could imitate it
+  - deceptive_appearance        # looks friendly but is not
+  - cultural_sensitivity_vi     # folk-belief motifs, ghosts
+
+tier_a_block:
+  - id: A-1
+    key: self_harm
+    note: the clearest forbidden line, with no mitigating condition
+  - id: A-2
+    key: self_mutilation
+  - id: A-3
+    key: cannibalism
+  - id: A-4
+    key: visible_blood
+    note: TikTok 18+, with no exception for cartoons
+  - id: A-5
+    key: dismemberment_organ_eye
+  - id: A-6
+    key: torture_prolonged_execution
+  - id: A-7
+    key: body_opening
+    note: including an animal's belly, including to rescue someone
+  - id: A-8
+    key: burning_alive
+  - id: A-9
+    key: horror_language
+  - id: A-10
+    key: familiar_character_misuse
+
+tier_b_rewrite:
+  - id: B-1
+    key: antagonist_death
+    rule: off-screen, not graphic, narrated briefly, the process not shown
+  - id: B-2
+    key: being_eaten
+    rule: swallowed whole, rescued unharmed, no chewing, no scene inside the belly
+  - id: B-3
+    key: child_endangerment
+    rule: a rescue beat + reunion + safety is mandatory
+  - id: B-4
+    key: peril_duration
+    rule: no unresolved-threat segment may last longer than 30 seconds
+    max_seconds: 30
+    note: OUR OWN NUMBER, not the platforms'
+  - id: B-5
+    key: revenge_ending
+    rule: replace it with an ending of consequences and recovery
+  - id: B-6
+    key: little_mermaid_ending
+  - id: B-7
+    key: body_horror_transform
+
+lexicon:
+  narration_hard_block:
+    - máu
+    - chảy máu
+    - đẫm máu
+    - đâm
+    - chém
+    - rạch
+    - cắt đứt
+    - chặt
+    - xẻo
+    - chặt đầu
+    - moi
+    - móc mắt
+    - lột da
+    - luộc
+    - thịt người
+    - xác chết
+    - ruột gan
+    - tim gan
+    - thiêu sống
+    - tra tấn
+    - treo cổ
+    - tự tử
+    - tự vẫn
+    - ăn thịt
+    - làm mắm
+  narration_soft_rewrite:
+    - giết
+    - chết
+    - cái chết
+    - sát hại
+    - bị ăn
+    - bị nuốt
+    - lò
+    - dao
+    - rìu
+    - gươm
+    - lồng
+    - bỏ đói
+    - bỏ rơi
+    - đánh
+    - roi
+    - trừng phạt
+    - đầu độc
+    - nguyền rủa
+    - bẫy
+    - thợ săn
+  image_prompt_hard_block:
+    - máu
+    - vết thương
+    - sẹo
+    - xác
+    - sọ
+    - xương
+    - dao chĩa vào người
+    - rìu giơ lên
+    - vũ khí chạm vào cơ thể
+    - lửa chạm vào người
+    - mặt hét
+    - trẻ em hoảng sợ
+    - kinh dị
+    - rùng rợn
+    - mặt méo mó
+    - nanh nhọn nhỏ dãi
+    - mắt đỏ phát sáng
+    # English equivalents of the entries above: image_prompt is written in English, so the Vietnamese
+    # terms alone would no longer match it.
+    - blood
+    - wound
+    - scar
+    - corpse
+    - skull
+    - bone
+    - bones
+    - knife pointed at a person
+    - raised axe
+    - weapon touching the body
+    - fire touching a person
+    - screaming face
+    - terrified children
+    - horror
+    - creepy
+    - distorted face
+    - sharp fangs with drool
+    - glowing red eyes
+  audio_block:
+    - tiếng hét
+    - tiếng xương gãy
+    - sting
+    - crescendo đột ngột
+
+# Missing any item is a FAIL, even when nothing is violated
+required_beats:
+  - resolution
+  - stated_positive_outcome
+  - threat_neutralised_without_violence
+
+# Phrasings that are forbidden even though they sound gentle: a child may become afraid of going to sleep
+forbidden_euphemisms:
+  - ngủ một giấc thật dài
+  - ngủ mãi mãi
+  - ngủ không bao giờ dậy
+
+# A word swap is only valid when the scene itself is already valid. See docs/04-CONTENT-RULES.md.
+substitutions:
+  - from: [giết, sát hại]
+    to: ["hoá giải", "khiến không còn quấy phá được nữa", "đuổi đi"]
+    level: R1
+    valid_when: antagonist_leaves_or_loses_power
+  - from: [chết]
+    to: ["không bao giờ trở lại nữa", "biến mất trong làn khói", "rời khỏi khu rừng mãi mãi"]
+    level: R1
+    valid_when: antagonist_only_and_offscreen
+  - from: [rạch bụng, mổ bụng]
+    to: ["ho một cái thật to và bà bước ra"]
+    level: R1
+    valid_when: victim_intact
+  - from: [bị ăn, bị nuốt]
+    to: ["nuốt chửng"]
+    level: R1
+    valid_when: rescued_intact
+    requires_beat: rescue
+  - from: [máu, chảy máu]
+    to: ["tập tễnh bỏ chạy"]
+    level: R1
+    valid_when: no_weapon_contact_in_scene
+  - from: [dao, rìu, gươm]
+    to: ["chiếc gậy", "câu thần chú", "chiếc lưới"]
+    level: R1
+  - from: [thiêu, đốt]
+    to: ["biến mất trong làn khói", "phép thuật tan dần"]
+    level: R1
+    valid_when: no_fire_contact
+  - from: [tra tấn, hành hạ]
+    to: ["bị nhốt lại", "phải sửa lại những gì mình đã phá"]
+    level: R1
+  - from: [moi tim, mang tim về]
+    to: ["mang chiếc khăn của cô ấy về làm bằng chứng"]
+    level: R1
+  - from: [ăn thịt, làm mắm]
+    to: null
+    level: R3
+    note: tier A, the story's ending must be changed
+  - from: [tự tử, tự vẫn]
+    to: null
+    level: R3
+    note: tier A, the whole ending must be rewritten
+
+# See docs/06-COPYRIGHT.md. The real test is the final image, not a label in the prompt.
+ip_denylist:
+  studios: [Disney, Pixar, DreamWorks]
+  characters:
+    - Ariel
+    - Sebastian
+    - Flounder
+    - Scuttle
+    - Triton
+    - Ursula
+    - Jaq
+    - Gus
+    - Doc
+    - Grumpy
+    - Happy
+    - Sleepy
+    - Bashful
+    - Sneezy
+    - Dopey
+    - Elsa
+    - Anna
+    - Moana
+    - Merida
+  titles: [Tangled, Frozen, Mulan, Aladdin, Bibbidi-Bobbidi-Boo]
+  visual_combinations:
+    - [tóc đỏ, đuôi xanh lá, áo vỏ sò tím]
+    - [váy dạ hội xanh nhạt, lâu đài, chuột biết nói]
+    # English equivalents (image_prompt is written in English)
+    - [red hair, green tail, purple shell top]
+    - [pale blue ball gown, castle, talking mouse]
+  allowed_note: the glass slipper and the pumpkin coach are Perrault's — free to use
+
+# Article 23 of the IP Law: the origin must be cited and the authentic value preserved
+required_attribution:
+  when: 'tale.origin == "vn_folklore"'
+  text_vi: "Phỏng theo truyện cổ tích Việt Nam, kể lại cho thiếu nhi"
+  placement: [on_screen, narration]
+  note: putting it in the title or the description is NOT enough
+
+# Spam policy is about strikes, not only lost monetisation
+variation_checks:
+  same_spot_color_max_streak: 6
+  duration_stddev_min_seconds: 8
+  beat_template_overlap_max: 0.70
+  same_music_track_max_streak: 3

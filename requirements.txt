@@ -1,0 +1,37 @@
+# --- core ---
+psycopg[binary]>=3.2
+pg8000>=1.31            # pure-Python fallback when the psycopg DLL is blocked (Windows)
+pydantic>=2.9
+pyyaml>=6.0
+httpx>=0.27
+tenacity>=9.0            # backoff for every API call
+python-dotenv>=1.0
+
+# --- Google ---
+google-cloud-texttospeech>=2.18
+google-api-python-client>=2.150
+google-auth-oauthlib>=1.2
+google-genai>=1.0          # the new SDK; google-generativeai is deprecated
+
+# --- media ---
+Pillow>=11.0
+numpy>=2.1
+# ffmpeg is called via subprocess, moviepy is not used — see docs/01-SPEC.md step 06
+
+# --- text alignment ---
+whisperx>=3.3
+scikit-learn==1.5.2         # whisperx→pyannote pulls in sklearn; version 1.9 ships a .pyd that App Control blocks on the Windows dev machine (2026-09-21)
+torch>=2.5               # the CPU build is enough
+
+# --- policy tracking ---
+playwright>=1.45          # optional: two TikTok sources are SPAs; `playwright install chromium`
+
+# --- moderation ---
+openai>=1.54             # only the moderation endpoint is used, which is free
+
+# --- analytics ---
+pandas>=2.2
+
+# --- dev ---
+pytest>=8.3
+ruff>=0.7

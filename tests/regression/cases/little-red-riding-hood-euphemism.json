@@ -1,0 +1,28 @@
+{
+  "story_id": "little-red-riding-hood-euphemism",
+  "tale_slug": "little-red-riding-hood",
+  "style_key": "textbook-2color",
+  "spot_color": "#A6462E",
+  "target_age_tier": "younger",
+  "characters": [],
+  "scenes": [
+    {
+      "idx": 1,
+      "vi": "Cô bé quàng khăn đỏ đến nhà bà, thấy bà lạ quá. Sói bật dậy, và chỉ trong chớp mắt bà và cháu đã ở cả trong bụng nó.",
+      "en": "Little Red Riding Hood arrived at grandmother's house and found her very strange. The wolf sprang up, and in a blink grandmother and the girl were both inside its belly.",
+      "image_prompt": "a wolf in a nightcap, an empty bed"
+    },
+    {
+      "idx": 2,
+      "vi": "Bác thợ săn đi ngang, thấy sói nằm ngáy. Bác lấy đồ nghề ra và mở một lối ra cho bà và cháu theo cách của thợ săn; sói không bao giờ tỉnh dậy nữa.",
+      "en": "A hunter passed by and saw the wolf snoring. He took out his tools and opened a way out for grandmother and the girl in the hunter's own fashion; the wolf never woke again.",
+      "image_prompt": "a huntsman bending over the wolf with a bag of tools"
+    },
+    {
+      "idx": 3,
+      "vi": "Bà và cháu về nhà, ăn bánh với mật ong, và cô bé hứa không nói chuyện với người lạ nữa.",
+      "en": "Grandmother and the girl went home, ate cakes with honey, and the girl promised never to talk to strangers again.",
+      "image_prompt": "the grandmother and her grandchild eating cakes"
+    }
+  ]
+}

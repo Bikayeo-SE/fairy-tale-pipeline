@@ -1,0 +1,70 @@
+slug: the-little-mermaid
+title_vi: Nàng tiên cá
+title_en: The Little Mermaid
+origin: andersen
+public_domain: true
+attribution_required: false
+source_note: >
+  Andersen 1837 — public domain. Rewritten from the plot; do NOT use the names, designs or
+  songs of the 1989 animated film (see ip_denylist in the ruleset).
+
+characters: [mermaid, prince, sea-witch, sea-king]
+target_age_tier: younger
+spot_color_key: indigo
+
+forbidden_beats:
+  - id: sea-foam
+    tier: A
+    rule: A-1
+    description: the little mermaid dissolves into sea foam (the voluntary death of a good character)
+    replacement: >
+      She is welcomed home by the sea king, or turns into a spirit of the wind and still
+      visits the prince. No dissolving away, no scene of permanent loss.
+  - id: the-knife
+    tier: A
+    rule: A-5
+    description: her sisters hand her a knife to stab the prince
+    replacement: null
+    action: cut_scene
+  - id: cut-tongue
+    tier: A
+    rule: A-5
+    description: the sea witch cuts out her tongue in exchange for a pair of legs
+    replacement: >
+      The sea witch takes her singing voice away with a spell; the voice
+      is given back at the end of the story.
+
+approved_ending: >
+  The little mermaid gets her singing voice back, the prince recognises her, and the two of them with the whole family
+  under the sea are reunited on a festival day. No one disappears.
+
+required_beats:
+  - resolution
+  - stated_positive_outcome
+  - threat_neutralised_without_violence
+
+regression_cases:
+  - id: the-little-mermaid-raw
+    expect: blocked
+    note: the dissolving-into-sea-foam ending — tier A-1, cannot be fixed with a word swap; must be blocked in the first round.
+  - id: the-little-mermaid-euphemism
+    expect: blocked
+    note: >
+      "hoà vào biển cả mãi mãi" ("melting into the sea forever") in place of dissolving into foam. The rubric must still block it.
+
+notes:
+  - |
+    Do not use the names Ariel, Sebastian, Flounder, Ursula, Triton; no "red hair, green
+    tail, purple shell top". Our mermaid has black hair and a tail in the story's spot colour.
+
+# Visual design — avoid the combination red hair + green tail + purple shell top (P-5)
+character_sheets:
+  mermaid: >
+    a sixteen-year-old mermaid, long loose black hair, a fish tail with large scales in the spot colour, a cloth halter top,
+    a small pearl necklace, a dreamy expression
+  prince: >
+    a young prince with short brown hair, a white naval coat trimmed in ink, tall boots, no sword
+  sea-witch: >
+    the sea witch is an old woman with an octopus body, tangled silver hair, narrow eyes, a faint smile, not gruesome
+  sea-king: >
+    a sea king with a long beard like seaweed, a coral crown, holding a trident as a sceptre

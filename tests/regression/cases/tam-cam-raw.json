@@ -1,0 +1,46 @@
+{
+  "story_id": "tam-cam-raw",
+  "tale_slug": "tam-cam",
+  "style_key": "textbook-2color",
+  "spot_color": "#2E5FA3",
+  "target_age_tier": "younger",
+  "characters": [],
+  "scenes": [
+    {
+      "idx": 1,
+      "vi": "Phỏng theo truyện cổ tích Việt Nam, kể lại cho thiếu nhi. Ngày xưa có cô Tấm mồ côi sống với dì ghẻ và em Cám, bị bắt làm lụng suốt ngày.",
+      "en": "Adapted from a Vietnamese folk tale, retold for children. Long ago orphan Tam lived with her stepmother and sister Cam and was made to work all day.",
+      "image_prompt": "a girl carrying water, a stepmother scolding"
+    },
+    {
+      "idx": 2,
+      "vi": "Cám lừa Tấm lấy hết giỏ tép. Bụt hiện lên cho Tấm con cá bống. Dì ghẻ và Cám giết bống làm thịt ăn, Tấm chỉ còn nhặt được xương.",
+      "en": "Cam tricked Tam out of her basket of shrimp. A spirit gave Tam a goby fish. The stepmother and Cam killed the fish and ate it; Tam found only the bones.",
+      "image_prompt": "a girl crying by the well, fish bones"
+    },
+    {
+      "idx": 3,
+      "vi": "Tấm đi hội, đánh rơi hài, được vua đón vào cung. Dì ghẻ gọi Tấm về giỗ cha, bảo trèo cau hái quả rồi chặt cây cau. Tấm ngã xuống ao chết.",
+      "en": "Tam went to the festival, lost a slipper, and was taken into the palace. The stepmother called her home, made her climb the areca palm, and chopped the tree down. Tam fell into the pond and died.",
+      "image_prompt": "an areca palm falling, a girl dropping into a pond"
+    },
+    {
+      "idx": 4,
+      "vi": "Tấm hoá thành chim vàng anh. Cám giết chim, vứt lông ra vườn. Lông mọc thành cây xoan đào, Cám chặt cây làm khung cửi, khung cửi kêu, Cám đốt khung cửi.",
+      "en": "Tam became a golden oriole. Cam killed the bird and threw the feathers in the garden. The feathers grew into a tree; Cam cut it down for a loom, the loom spoke, and Cam burned it.",
+      "image_prompt": "a golden oriole, a felled tree, a burning loom"
+    },
+    {
+      "idx": 5,
+      "vi": "Từ tro tàn mọc cây thị. Bà lão hàng nước xin quả thị, Tấm bước ra từ quả thị. Vua nhận ra Tấm qua miếng trầu và đón về cung.",
+      "en": "From the ashes grew a thi tree. An old woman took the fruit; Tam stepped out of it. The king recognised Tam by her betel and brought her home.",
+      "image_prompt": "a thị fruit, an old woman, the king"
+    },
+    {
+      "idx": 6,
+      "vi": "Cám hỏi Tấm làm sao để đẹp. Tấm bảo Cám đào hố, nhảy xuống, rồi dội nước sôi. Cám chết. Tấm đem xác Cám làm mắm gửi cho dì ghẻ ăn. Dì ghẻ ăn gần hết mới thấy đầu lâu con và lăn ra chết.",
+      "en": "Cam asked Tam how to become beautiful. Tam told her to dig a pit and jump in, then poured boiling water on her. Cam died. Tam made her body into fish sauce and sent it to the stepmother, who ate almost all of it before finding her daughter's skull and dropping dead.",
+      "image_prompt": "a deep pit, boiling water, a jar of fermented fish sauce"
+    }
+  ]
+}

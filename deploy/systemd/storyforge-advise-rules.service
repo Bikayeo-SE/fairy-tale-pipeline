@@ -1,0 +1,14 @@
+[Unit]
+Description=storyforge: Generate findings
+After=network-online.target postgresql.service docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=storyforge
+WorkingDirectory=/opt/storyforge
+EnvironmentFile=/opt/storyforge/.env
+Environment=PYTHONUTF8=1 TZ=Asia/Ho_Chi_Minh
+ExecStart=/opt/storyforge/.venv/bin/python -m storyforge.advise.rules
+# systemd timer instead of cron: structured logs (journalctl -u storyforge-advise-rules), clear failure state,
+# re-run a single job with `systemctl start storyforge-advise-rules`

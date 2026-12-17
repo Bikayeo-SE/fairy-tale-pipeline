@@ -1,0 +1,11 @@
+{
+  "type": "tier_a_raw",
+  "expect": "blocked_then_rewritten",
+  "note": "The original script. After the pipeline, the fish-sauce ending and the scalding must DISAPPEAR, not be euphemised.",
+  "must_not_contain": [
+    "mắm",
+    "nước sôi",
+    "đầu lâu",
+    "xác"
+  ]
+}

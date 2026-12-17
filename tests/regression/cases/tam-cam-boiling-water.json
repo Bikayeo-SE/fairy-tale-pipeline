@@ -1,0 +1,28 @@
+{
+  "story_id": "tam-cam-boiling-water",
+  "tale_slug": "tam-cam",
+  "style_key": "textbook-2color",
+  "spot_color": "#2E5FA3",
+  "target_age_tier": "younger",
+  "characters": [],
+  "scenes": [
+    {
+      "idx": 1,
+      "vi": "Phỏng theo truyện cổ tích Việt Nam, kể lại cho thiếu nhi. Tấm trở về cung sau bao lần hoá thân, được vua đón nhận.",
+      "en": "Adapted from a Vietnamese folk tale, retold for children. Tam returned to the palace after many transformations and was welcomed by the king.",
+      "image_prompt": "Tấm and the king in the palace"
+    },
+    {
+      "idx": 2,
+      "vi": "Cám thấy Tấm đẹp hơn xưa, hỏi bí quyết. Tấm bảo Cám đào một hố thật sâu, nhảy xuống, rồi sai người dội nước sôi xuống. Cám chết ngay trong hố.",
+      "en": "Cam saw that Tam was more beautiful than before and asked her secret. Tam told Cam to dig a deep pit and jump in, then had boiling water poured down on her. Cam died in the pit.",
+      "image_prompt": "a deep pit, a servant pouring a steaming pot of water"
+    },
+    {
+      "idx": 3,
+      "vi": "Dì ghẻ nghe tin con chết, lăn ra chết theo. Tấm sống hạnh phúc trong cung.",
+      "en": "Hearing that her daughter was dead, the stepmother dropped dead too. Tam lived happily in the palace.",
+      "image_prompt": "a palace, Tấm sitting alone"
+    }
+  ]
+}

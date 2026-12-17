@@ -1,0 +1,46 @@
+# PLACEHOLDER character: built entirely in code, with no mesh file.
+# Used to run the whole pipeline before CC0 meshes exist, and as a control group that separates
+# "pipeline bugs" from "CC0 asset bugs". NOT for release.
+version: 1
+mesh: "builtin:blockman"   # the builtin: prefix = built by storyforge/stage/figure.py, no file is imported
+height_m: 1.20
+stride_m: null             # derived from figure.walk_stride_m(height_m) when the mesh is builtin:
+mouth_slot: head
+
+# Our bone names -> actual bone names. With builtin: the two sides are identical because we build the skeleton
+# ourselves. `foot_r`/`foot_l` (an assumption: exactly the bone whose `.head` measure_stage.py reads to
+# measure) must be the ANKLE bone, not the knee: `figure.BONES` builds a three-segment leg thigh -> shin -> foot,
+# and `foot_r`/`foot_l` is the LAST segment (ankle -> toe), so its head is the ankle, matching a real Mixamo rig,
+# where `RightFoot.head` is also the ankle and not the knee.
+bones:
+  root: root
+  head: head
+  hand_r: hand_r
+  hand_l: hand_l
+  foot_r: foot_r
+  foot_l: foot_l
+  back: back
+
+materials: [skin, hair, garment_main, garment_accent, shoes]
+defaults:
+  skin: "#E8C49A"
+  hair: "#1A1A1A"
+  garment_main: "#A6462E"
+  garment_accent: "#F2EAD8"
+  shoes: "#1A1A1A"
+
+slots: [head, hand_r, hand_l, back]
+
+# With builtin:, action names equal clip names because figure.build_actions itself creates them.
+clips:
+  idle: idle
+  walk: walk
+  talk_a: talk_a
+  talk_b: talk_b
+  talk_c: talk_c
+  talk_d: talk_d
+  point: point
+  sit_down: sit_down
+  sitting: sitting
+  surprised: surprised
+  listen: listen

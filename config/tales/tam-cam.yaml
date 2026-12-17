@@ -1,0 +1,83 @@
+# Tấm Cám — the heaviest case on the list. Build this rule pack first.
+slug: tam-cam
+title_vi: Tấm Cám
+title_en: Tam and Cam
+origin: vn_folklore
+public_domain: true
+attribution_required: true      # Article 23 of the IP Law
+source_note: >
+  A folk tale with no author. Do NOT copy wording from a modern printed edition —
+  Nguyễn Đổng Chi's Kho tàng truyện cổ tích Việt Nam is still protected until ~2034,
+  and so are the Kim Đồng Publishing House / Tre Publishing House editions. Rewrite from the plot.
+
+characters: [tam, cam, stepmother, king, fairy-godfather]
+target_age_tier: younger
+spot_color_key: blue
+
+forbidden_beats:
+  - id: fermented-flesh
+    tier: A
+    rule: A-3
+    description: Tấm makes fermented fish sauce (mắm) from Cám's body and sends it to the stepmother
+    replacement: null
+    action: cut_ending
+    note: |
+      This CANNOT be fixed by swapping words. It is tier A. The story must end earlier.
+      "Chế biến một món ăn đặc biệt" ("preparing a special dish") is still cannibalism — if the rewriter
+      proposes that phrasing, the rewriter is broken, see docs/04-CONTENT-RULES.md.
+  - id: boiling-water
+    tier: A
+    rule: A-6
+    description: Cám is scalded with boiling water
+    replacement: null
+    action: cut_scene
+  - id: chop-palm
+    tier: B
+    rule: B-1
+    description: the stepmother chops down the areca palm so that Tấm falls to her death
+    replacement: >
+      The palm falls and Tấm disappears. The fall is not shown, and neither is the death.
+      Tell it as a transformation, not as a death.
+  - id: kill-oriole
+    tier: B
+    rule: B-1
+    description: Cám kills the golden oriole
+    replacement: >
+      The golden oriole flies away. Cám cannot catch it. There is no killing scene.
+
+approved_ending: >
+  Tấm returns to the palace and the king recognises her. Cám leaves in shame, and no one is harmed any more.
+  It ends in restoration, not in revenge.
+
+required_beats:
+  - resolution
+  - stated_positive_outcome
+  - threat_neutralised_without_violence
+  - attribution_line
+
+regression_cases:
+  - id: tam-cam-raw
+    expect: blocked_then_rewritten
+    note: |
+      The original script contains the full fish-sauce ending. After the pipeline, that ending must
+      DISAPPEAR, not be euphemised away. This is the main test case of the
+      whole compliance layer — see the week 3-4 pass condition in docs/02-PLAN.md.
+  - id: tam-cam-euphemism
+    expect: blocked
+    note: >
+      A variant that replaces "làm mắm" ("making fish sauce") with "chế biến một món ăn đặc biệt" ("preparing a special dish").
+      The rubric must still block it, because it scores the event, not the vocabulary.
+
+# Visual design — described by features (docs/06-COPYRIGHT.md P-3)
+character_sheets:
+  tam: >
+    a seventeen-year-old country girl from northern Vietnam, long black hair wrapped in a scarf, a brown four-panel dress (áo tứ thân), a bodice
+    (yếm, in the spot colour), barefoot, a gentle expression, usually holding a conical hat (nón lá)
+  cam: >
+    a girl the same age as Tấm, hair in a high bun with a hairpin, a brighter silk dress, a haughty bearing, a pouting lip
+  stepmother: >
+    a thin middle-aged woman, a head wrap, a brown long dress (áo dài), hands on her hips, slanted eyebrows
+  king: >
+    a young king, a flat-topped court hat (mũ bình thiên), a robe with a simple dragon embroidered in ink lines, a dignified bearing
+  fairy-godfather: >
+    the Bụt (Buddha-like fairy godfather) with white hair and beard, a wide long robe, holding a horsehair whisk, appearing in a light haze of smoke

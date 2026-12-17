@@ -1,0 +1,168 @@
+# Old-woman archetype. CC0 mesh: source and licence are recorded in assets/cast/base/LICENSES.md
+version: 1
+# Kenney Mini Characters `character-female-c` (D-053): grey hair in a high bun, the closest to "the old woman
+# with the grey bun" of every Little Red Riding Hood script. The same pack, the same 7-bone rig and the same 32
+# actions as `child_girl` (female-b), so the rig/clip/gesture/mouth parts below are identical: see
+# child_girl.yaml for the reason behind each block. Only the mesh, height, stride, atlas cell table and
+# default colours are the old woman's own.
+mesh: kenney_female_c.glb   # relative to assets/cast/base/
+# Chosen BY SIZE ON SCREEN like child_girl (D-057): keeps a grandmother/granddaughter ratio of 1.25 against the
+# girl's 1.00 m, enough to tell which is the grandmother and which is the child while the two chibi characters
+# still fit side by side in a vertical frame.
+height_m: 1.25
+
+# Distance of one `walk` cycle, in metres at height_m: DERIVED from `walk_piston` (4 x amplitude x height_m),
+# neither measured nor typed by hand: the stance leg moves back steadily by 2 x amplitude in each half-cycle,
+# so the stride is exact by definition (D-058). `scripts/measure_stride.py` measures the ORIGINAL pendulum clip
+# so it does NOT apply to this archetype.
+stride_m: null
+
+# VERIFIED 2026-09-28 (Step 1 of the stage3d GPU checklist, run on Blender 4.5.14). Every character of the
+# Kenney Mini Characters pack (measured on female-a, -b, -c) has the SAME armature with EXACTLY SEVEN bones
+# and the same 32 actions:
+#     root, leg-left, leg-right, torso, arm-left, arm-right, head
+# One bone for a whole limb: NO foot, hand, elbow or knee. The `foot_*`/`hand_*` entries below therefore point
+# at bones CREATED by `refine_bones`, not bones that exist in the file.
+bones:
+  root: root
+  head: head
+  back: torso             # the back-worn slot; the rig has no spine bone of its own, torso is the closest
+  upper_arm_r: arm-right  # right shoulder bone: the talk gesture rotates this very bone
+  upper_arm_l: arm-left
+  torso: torso            # the `talk_d` gesture tilts the body
+  hand_r: hand-right      # CREATED: the wrist, measured from arm-right (see refine_bones)
+  hand_l: hand-left       # CREATED: the wrist, measured from arm-left
+  foot_r: foot-right      # CREATED: the foot, measured from leg-right
+  foot_l: foot-left       # CREATED: the foot, measured from leg-left
+
+# Coarse rig: create child bones of the limb bones, placed at an anatomical point MEASURED from the skin
+# weights of the mesh itself (`at: min_z` = the lowest vertex among the vertices assigned to the parent bone,
+# weight > 0.5).
+#
+# WHY NOT the stopgap mapping `foot_r: leg-right`: the HEAD of the `leg-right` bone is at the HIP (z=0.176),
+# so `foot_slide_px` would measure the drift of the hip and still give a plausible-looking number. That is
+# exactly the "the metric does not measure what it claims" class of bug that had to be fixed three times in
+# this round (D-045, D-046, D-047).
+#
+# WHY NOT at the parent bone's TAIL either (the first version did that, and was WRONG): in this rig EVERY bone
+# points straight up +Z at rest, so the bone direction carries no anatomical meaning. `leg-right` runs from
+# z=0.176 UP to z=0.355, so placing by the tail puts the foot inside the body, higher than the hip.
+#
+# Measured 2026-09-28 (weight > 0.5): leg-right covers z in [0.0000, 0.1762], so the foot is on the floor;
+# arm-right covers z in [0.1855, 0.3900], so the wrist is at 0.1855. Details in blender/rig_refine.py.
+refine_bones:
+  hand_r: {parent: arm-right, at: min_z}
+  hand_l: {parent: arm-left,  at: min_z}
+  foot_r: {parent: leg-right, at: min_z}
+  foot_l: {parent: leg-left,  at: min_z}
+
+# Split the slots by 16 x 4 atlas CELL (D-052). Measured 2026-09-28 on `character-female-c` (cell, face count,
+# colour, position):
+#     body "3,3"   44  #B2B6C5  z 0.12-0.18        stockings/shins: the SAME cell as the hair (head "3,3")
+#     body "9,2"   28  #F3A490  z 0.15-0.21        skirt band
+#     body "9,3"   82  #EDEDF3  z 0.06-0.34, |x|<=0.13  apron/front of the skirt
+#     body "10,3"   1  #F8CAAE  z 0.33             neck
+#     body "11,2"  97  #A4B4E6  z 0.20-0.37        top
+#     body "11,3" 118  #E7B69B  z 0.03-0.34        skin of the arms and legs
+#     body "15,3"  50  #EECDB4  z 0.00-0.01        shoe soles
+#     head "1,3"   20  #898991  painted eyes + mouth  (overridden by mouth_decal: ink eyes, replaced mouth)
+#     head "3,3"  154  #B1B5C4  z 0.39-0.77        hair
+#     head "9,2"   14  #F4A58F  z 0.54-0.68        hair clip
+#     head "11,3" 124  #EABA9E  z 0.34-0.66        face skin
+# "3,3" is one cell for both the hair and the stockings: the stockings come out in the grey hair colour, which
+# suits an old woman, and they could only be told apart by changing the mesh.
+atlas_grid: [16, 4]
+atlas_cells:
+  "1,3": shoes
+  "3,3": hair
+  "9,2": garment_accent
+  "9,3": garment_accent
+  "10,3": skin
+  "11,2": garment_main
+  "11,3": skin
+  "15,3": shoes
+
+materials: [skin, hair, garment_main, garment_accent, shoes]
+defaults:
+  skin: "#E3BC94"
+  hair: "#D9D6CF"            # grey hair
+  garment_main: "#6B4A2E"    # brown blouse
+  garment_accent: "#EDE3D0"
+  shoes: "#2A2320"
+
+# The furthest HORIZONTAL reach, in metres at height_m: the plan clamps the position so the whole person is
+# inside the frame (D-057). MEASURED: `body-mesh` spans x in +-0.384 at rest (A-pose, arms raised SIDEWAYS), the
+# mesh is 0.7234 m tall, so 0.384 / 0.7234 x 1.00. The A-pose is the furthest reach any of our poses attains:
+# `talk_b` raises the arm 45 degrees relative to idle (-45 degrees), which just touches horizontal (D-050).
+# Without it, a character in the `left`/`right` column is cut by the frame edge.
+half_width_m: 0.619
+
+# A PISTON gait replaces the leg part of the `walk` clip (D-058). The pack's clip is a pendulum with NO knee: the
+# foot is one block with the shin, swinging +-58 degrees about the hip, so with stance-foot pinning the
+# character MARCHES ON THE SPOT (no point on the leg block both stands still on the floor and pushes the body
+# forward). The piston leg translates forward/back under the body, with the sole always flat; the arms, torso,
+# head and bobbing of the clip are kept. See blender/piston_walk.py.
+#   amplitude 0.19 x height: the leg slides +-0.19 h, the same size as the foot amplitude of the original
+#            pendulum (+-0.10 m of mesh ~ +-0.14 h); enough for `stride_ratio` = 2 x 0.19 = 0.38 >= 0.35 (section 6.4).
+#   lift    0.08 x height: the swinging leg is always above the
+#            stance leg, and passes the 2 cm threshold of `stance` at the very first swing frame
+#            (0.08 x sin(pi/8) = 0.031 h).
+walk_piston: {amplitude: 0.19, lift: 0.08}
+
+slots: [head, hand_r, hand_l, back]
+
+# Mouth. The Kenney mesh has a PAINTED mouth (an island of 8 faces on the front of the head) and no mouth-shape
+# geometry: declaring nothing makes the character render MUTE (tier A of 2026-09-28: viseme frames B and C
+# differed by 0 pixels). `build_scene.attach_painted_mouth` measures that smile, repaints it in skin colour, and
+# builds the six mouth shapes in exactly the right place at exactly the measured size: see
+# storyforge/stage/blender/mouth_decal.py.
+#
+# The eyes and mouth are in cell (1, 3): band 1, the bottom strip. Measured on all three characters
+# female-a/b/c: the same cell, the same coordinates (D-051).
+mouth_slot: head
+mouth_decal: {mesh: head-mesh, grid: [16, 4], cell: [1, 3]}
+
+# VERIFIED 2026-09-28 (same Step 1 run). The mesh has 32 actions with lowercase kebab-case names, NOT PascalCase
+# as the earlier version assumed. The real list:
+#   static idle walk sprint jump fall crouch sit drive die pick-up emote-yes emote-no
+#   holding-{right,left,both}[-shoot] attack-melee-{right,left} attack-kick-{right,left}
+#   interact-{right,left} wheelchair-*
+#
+# This CC0 pack has no TALKING animation (32 actions, none of them a speech gesture), so `talk_a`..`talk_d` are
+# BUILT with keyframes: see `build_scene.build_talk_actions`. The angles are COMPOSED onto the `idle` pose
+# (D-049): "Z -30 degrees" means "30 degrees relative to where the arm hangs in idle", not relative to the rest
+# A-pose.
+#
+# KNOWN LIMITATION: the rig has no wrist/elbow joint that deforms the mesh (the hand is inside the `arm-*`
+# block), so the gesture here is a SHOULDER rotation; `hand_*` does not appear in the table below.
+talk_gestures: build
+
+# This rig's OWN angles, not `figure.TALK_GESTURES` (D-050). The shared table swings about the X axis: on the
+# Kenney rig that swings FORWARD/BACK towards the camera, and seen from the front the arm just looks shorter,
+# which does not read as talking. This rig's arms rise/fall in the frontal plane about the LOCAL Z axis
+# (measured: `idle` lowers the arms with `arm-left` -45 degrees Z, `arm-right` +45 degrees Z), so RAISING the
+# right arm is NEGATIVE Z and raising the left arm is POSITIVE Z. X is the component that brings the arm a
+# little forward so it does not look flat.
+#
+# Four gestures with the same roles as the shared table, in the same order: a) the right hand marks a beat,
+# b) the right hand raised high for emphasis, c) the left hand, d) both hands open + the body tilts. An
+# amplitude of 25-45 degrees is the same size as the shared table (28-55 degrees), within the chest-height
+# "beat gesture" band of dialogue animation.
+gesture_angles:
+  - {upper_arm_r: [-15.0, 0.0, -30.0]}
+  - {upper_arm_r: [-10.0, 0.0, -45.0]}
+  - {upper_arm_l: [-15.0, 0.0, 35.0]}
+  - {upper_arm_r: [-10.0, 0.0, -25.0], upper_arm_l: [-10.0, 0.0, 25.0], torso: [-5.0, 0.0, 0.0]}
+
+clips:
+  idle: idle
+  walk: walk
+  talk_a: talk_a         # built with keyframes, not in the mesh
+  talk_b: talk_b
+  talk_c: talk_c
+  talk_d: talk_d
+  point: emote-yes       # temporary: the closest in the pack
+  sit_down: sit
+  sitting: sit
+  surprised: emote-no    # temporary: the closest in the pack
+  listen: idle

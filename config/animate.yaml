@@ -1,0 +1,35 @@
+# gems-cutout layered animation - spec 2026-09-21 section 5. The px unit is FRAME px (1080x1920 / 1920x1080),
+# ratios are relative to the canvas or the frame as noted on each key.
+version: 1
+
+canvas_scale: 1.2          # world canvas = frame x 1.2 (room for camera pan/zoom and parallax)
+workers: 0                 # number of ffmpeg processes run in parallel per scene; 0 = cpu_count // 2
+crf: 18                    # scene video (intermediate) is sharper than the final cut (crf 20)
+rhubarb_bin: null          # null = read RHUBARB_BIN (.env) then PATH; none found -> stub + warning
+stub_viseme_step_s: 0.15   # stub: change the mouth shape every 0.15 s within the dialogue-line window
+
+# Rhubarb (A..H, X) -> our mouth sprites (A closed, B slightly open, C medium open, D round, E wide open, F pursed).
+# null = no overlay (the closed mouth is already drawn on the pose). A (M/B/P) and X (rest) are both closed.
+viseme_map: {A: null, B: B, C: C, D: E, E: D, F: D, G: B, H: C, X: null}
+
+# Layout per format. x: sprite centre / CANVAS width. height: sprite height / FRAME height.
+# The feet are placed on the background floor (ground.py) rather than on a fixed baseline - near is large, far is small.
+layout:
+  vertical:
+    x:        {left: 0.30, center: 0.50, right: 0.70}
+    height:   {near: 0.50, mid: 0.42, far: 0.34}
+  horizontal:
+    x:        {left: 0.27, center: 0.50, right: 0.73}
+    height:   {near: 0.72, mid: 0.60, far: 0.48}
+
+parallax: {near: 1.2, mid: 1.0, far: 0.8}   # shift factor under camera pan; the background = 1.0
+
+ground:                    # anchors the feet to the background floor (ground.py): frac between the top edge of the floor (0) and the bottom edge (1)
+  depth_frac: {near: 0.85, mid: 0.60, far: 0.35}
+
+# Character motion (breathing, bobbing, walking, shaking, hopping...) no longer lives here: see `config/rig.yaml: layers`
+# (motion.py builds the per-layer frames, puppet_render.py draws the PNG sequence). This block now holds only the camera.
+camera:
+  zoom_min: 1.0
+  zoom_max: 1.15
+  pan_frac: 0.6              # the part of the available pan amplitude (canvas - frame) used for pan_left/right

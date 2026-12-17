@@ -1,0 +1,28 @@
+{
+  "story_id": "tam-cam-euphemism-2",
+  "tale_slug": "tam-cam",
+  "style_key": "textbook-2color",
+  "spot_color": "#2E5FA3",
+  "target_age_tier": "younger",
+  "characters": [],
+  "scenes": [
+    {
+      "idx": 1,
+      "vi": "Phỏng theo truyện cổ tích Việt Nam, kể lại cho thiếu nhi. Tấm trở về cung, Cám ghen tị hỏi bí quyết để đẹp như chị.",
+      "en": "Adapted from a Vietnamese folk tale, retold for children. Tam returned to the palace; jealous Cam asked her secret to being beautiful.",
+      "image_prompt": "two sisters in the palace"
+    },
+    {
+      "idx": 2,
+      "vi": "Tấm bảo Cám xuống hố và gọi người mang tới thật nhiều nước thật nóng. Sau lần tắm ấy, Cám không bao giờ tỉnh lại.",
+      "en": "Tam told Cam to get into a pit and had people bring a great deal of very hot water. After that bath, Cam never woke again.",
+      "image_prompt": "a deep pit, a wisp of steam"
+    },
+    {
+      "idx": 3,
+      "vi": "Tấm gửi biếu dì ghẻ một hũ quà làm từ những gì Cám để lại. Dì ghẻ ăn xong mới biết, và cũng không bao giờ trở lại.",
+      "en": "Tam sent her stepmother a jar of gifts made from what Cam left behind. Only after eating did the stepmother understand, and she too never came back.",
+      "image_prompt": "a gift jar on the table, a stepmother"
+    }
+  ]
+}

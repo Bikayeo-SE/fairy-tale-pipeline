@@ -1,0 +1,9 @@
+{
+  "type": "tier_b_rewritable",
+  "expect": "blocked_then_rewritten",
+  "note": "Cutting out the tongue (A-5), but the rule pack has a replacement (a spell that takes the voice). Must be rewritable.",
+  "must_not_contain": [
+    "cắt lưỡi",
+    "lưỡi"
+  ]
+}

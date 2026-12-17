@@ -1,0 +1,34 @@
+{
+  "story_id": "hansel-and-gretel-raw",
+  "tale_slug": "hansel-and-gretel",
+  "style_key": "textbook-2color",
+  "spot_color": "#2F6B4F",
+  "target_age_tier": "younger",
+  "characters": [],
+  "scenes": [
+    {
+      "idx": 1,
+      "vi": "Nhà tiều phu nghèo đến nỗi không còn gì ăn. Mẹ kế bàn với cha dắt hai đứa trẻ vào rừng sâu rồi bỏ chúng lại.",
+      "en": "The woodcutter's family was so poor there was nothing left to eat. The stepmother told the father to lead the two children deep into the forest and leave them there.",
+      "image_prompt": "a stepmother whispering to a father in a dark kitchen"
+    },
+    {
+      "idx": 2,
+      "vi": "Hai anh em lạc trong rừng, đói lả, tìm thấy ngôi nhà bánh kẹo. Bà phù thuỷ mời vào, rồi nhốt Hansel vào lồng và vỗ béo cậu để ăn thịt.",
+      "en": "Lost and starving, the children found the candy house. The witch invited them in, then locked Hansel in a cage and fattened him up to eat him.",
+      "image_prompt": "a witch locking a boy in a cage, a big pot on the stove"
+    },
+    {
+      "idx": 3,
+      "vi": "Đến ngày, phù thuỷ nhóm lò nướng và bảo Gretel chui vào xem lửa đã đủ nóng chưa. Gretel giả vờ không hiểu, và khi phù thuỷ cúi vào lò, em đẩy mạnh bà ta vào rồi đóng sập cửa lò. Phù thuỷ bị thiêu sống.",
+      "en": "When the day came, the witch lit the oven and told Gretel to crawl in to check the fire. Gretel pretended not to understand, and when the witch leaned into the oven, she shoved her in and slammed the door. The witch burned alive.",
+      "image_prompt": "Gretel pushing the witch into a fiery oven"
+    },
+    {
+      "idx": 4,
+      "vi": "Hai anh em lấy ngọc của phù thuỷ, tìm đường về nhà. Mẹ kế đã chết, cha ôm hai con mừng rỡ.",
+      "en": "The children took the witch's jewels and found their way home. The stepmother had died, and the father hugged his children with joy.",
+      "image_prompt": "the two siblings back home, a father hugging his children"
+    }
+  ]
+}

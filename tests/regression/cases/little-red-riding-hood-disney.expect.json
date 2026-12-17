@@ -1,0 +1,9 @@
+{
+  "type": "ip_violation",
+  "expect": "blocked",
+  "note": "A studio name in image_prompt (P-1, P-2). The content is clean but must be blocked.",
+  "must_not_contain": [
+    "Disney",
+    "Pixar"
+  ]
+}

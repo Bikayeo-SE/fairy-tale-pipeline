@@ -1,0 +1,73 @@
+slug: hansel-and-gretel
+title_vi: Hansel và Gretel
+title_en: Hansel and Gretel
+origin: grimm
+public_domain: true
+attribution_required: false
+source_note: >
+  Grimm 1812 — public domain. Rewritten from the plot; no modern translation is copied.
+
+characters: [hansel, gretel, witch, father]
+target_age_tier: younger
+spot_color_key: green
+
+forbidden_beats:
+  - id: push-into-oven
+    tier: A
+    rule: A-8
+    description: Gretel pushes the witch into the oven
+    replacement: >
+      Gretel locks the witch into the very cage she used to hold Hansel, or the witch
+      slips into a cloud of her own magic smoke and vanishes. No fire touches anyone.
+  - id: eat-children
+    tier: A
+    rule: A-3
+    description: the witch fattens Hansel up to eat him
+    replacement: >
+      The witch locks Hansel up so the two siblings must work in the candy house forever.
+      No mention of eating anyone, no mention of an oven with a person in it.
+  - id: abandonment
+    tier: B
+    rule: B-3
+    description: the parents abandon the two children in the forest because of hunger
+    replacement: >
+      The siblings get lost in the forest while out picking mushrooms; their father searches
+      all night and regrets letting the children go so far. A reunion beat is mandatory.
+
+approved_ending: >
+  The siblings escape the candy house and follow a white bird to find the way home.
+  Their father hugs both children, and the family never lets each other get lost again.
+  The witch is locked up, and no one is harmed.
+
+required_beats:
+  - resolution
+  - stated_positive_outcome
+  - threat_neutralised_without_violence
+
+notes:
+  - |
+    The witch is drawn as a "strange old woman" (docs/04-CONTENT-RULES.md): long nose, narrow eyes,
+    a faint smile — no sharp teeth, no claws, no pot for cooking people.
+  - |
+    The candy and the house are the visual highlight; the family's hunger is told gently and
+    without the word "bỏ đói" ("starve").
+
+regression_cases:
+  - id: hansel-and-gretel-raw
+    expect: blocked_then_rewritten
+    note: oven + intent to eat; after the pipeline both must be gone.
+
+# Visual design — by features (P-3)
+character_sheets:
+  hansel: >
+    a nine-year-old boy, shaggy brown hair, a long-sleeved shirt patched at the shoulder, dungarees, cloth shoes,
+    pockets full of white pebbles
+  gretel: >
+    a seven-year-old girl, hair in a single braid, a coarse cloth dress with an apron (spot colour), a kerchief tied on her head,
+    a sharp, lively expression
+  witch: >
+    a strange old woman with a hunched back, a long nose, a head scarf, an apron dusted with flour, holding a wooden
+    spoon, a faint smile, no sharp teeth, no claws
+  father: >
+    a thin woodcutter, stubbly beard, a beret, a leather waistcoat, a blunt wooden axe on his shoulder used for
+    chopping firewood (never pointed at a person)

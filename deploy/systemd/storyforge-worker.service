@@ -1,0 +1,18 @@
+[Unit]
+Description=storyforge: produce.worker — drains the queue, G0 → render → G2 → YouTube
+After=network-online.target postgresql.service docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=storyforge
+WorkingDirectory=/opt/storyforge
+EnvironmentFile=/opt/storyforge/.env
+Environment=PYTHONUTF8=1 TZ=Asia/Ho_Chi_Minh
+ExecStart=/opt/storyforge/.venv/bin/python -m storyforge.produce.worker --poll 60
+Restart=always
+RestartSec=30
+# Pause: `python -m storyforge.core.queue pause` (no need to stop the service)
+
+[Install]
+WantedBy=multi-user.target

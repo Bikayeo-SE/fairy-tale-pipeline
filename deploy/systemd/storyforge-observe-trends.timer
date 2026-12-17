@@ -1,0 +1,10 @@
+[Unit]
+Description=storyforge timer: Trend scan → trend_raw
+
+[Timer]
+OnCalendar=*-*-* 04:00:00
+Persistent=true
+RandomizedDelaySec=120
+
+[Install]
+WantedBy=timers.target

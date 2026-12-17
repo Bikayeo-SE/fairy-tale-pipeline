@@ -1,0 +1,94 @@
+# Trends — docs/02-PLAN.md week 8+. A private data store accumulated daily in trend_raw.
+version: 1
+
+youtube:
+  regions: [VN, US, GB, AU, CA, PH, SG, IN]
+  # mostPopular per category: 1 Film & Animation · 24 Entertainment · 27 Education
+  category_ids: ["1", "24", "27"]
+  max_results: 50
+
+autocomplete:
+  # seed phrases; should each be queried again with every letter a–z? No — ask directly only, fewer requests
+  vi:
+    hl: vi
+    gl: VN
+    seeds: [truyện cổ tích, kể chuyện cho bé, truyện ngủ ngon cho bé, truyện thiếu nhi, cổ tích việt nam]
+  en:
+    hl: en
+    gl: US
+    seeds: [fairy tale for kids, bedtime story, kids story, fairy tales, story for children]
+
+# Candidate topics. `keywords` match titles/suggestions (lower case; the Vietnamese ones match Vietnamese text). `slug` points to a rule pack
+# if one exists (high fit); `public_domain` decides fit; `origin` feeds channel_match.
+topics:
+  - key: tam-cam
+    slug: tam-cam
+    origin: vn_folklore
+    public_domain: true
+    keywords: [tấm cám, tam cam]
+  - key: little-red-riding-hood
+    slug: little-red-riding-hood
+    origin: perrault_grimm
+    public_domain: true
+    keywords: [cô bé quàng khăn đỏ, khăn đỏ, red riding hood, little red]
+  - key: the-little-mermaid
+    slug: the-little-mermaid
+    origin: andersen
+    public_domain: true
+    keywords: [nàng tiên cá, tiên cá, little mermaid, mermaid]
+  - key: hansel-and-gretel
+    slug: hansel-and-gretel
+    origin: grimm
+    public_domain: true
+    keywords: [hansel, gretel, ngôi nhà bánh kẹo]
+  - key: thach-sanh
+    origin: vn_folklore
+    public_domain: true
+    keywords: [thạch sanh, thach sanh]
+  - key: coconut-boy
+    origin: vn_folklore
+    public_domain: true
+    keywords: [sọ dừa, so dua]
+  - key: hundred-knot-bamboo
+    origin: vn_folklore
+    public_domain: true
+    keywords: [cây tre trăm đốt, tre trăm đốt]
+  - key: star-fruit-tree
+    origin: vn_folklore
+    public_domain: true
+    keywords: [ăn khế trả vàng, cây khế]
+  - key: snow-white
+    origin: grimm
+    public_domain: true
+    keywords: [bạch tuyết, snow white]
+  - key: cinderella
+    origin: perrault
+    public_domain: true
+    keywords: [lọ lem, cinderella]
+  - key: three-little-pigs
+    origin: folk_en
+    public_domain: true
+    keywords: [ba chú heo, ba chú lợn, three little pigs]
+  - key: little-match-girl
+    origin: andersen
+    public_domain: true
+    keywords: [cô bé bán diêm, little match girl]
+  - key: the-ugly-duckling
+    origin: andersen
+    public_domain: true
+    keywords: [vịt con xấu xí, ugly duckling]
+  - key: jack-and-the-beanstalk
+    origin: folk_en
+    public_domain: true
+    keywords: [jack và hạt đậu, hạt đậu thần, jack and the beanstalk, beanstalk]
+
+scoring:
+  window_days: 7            # compare this week with last week
+  weights:
+    growth: 0.35
+    fit: 0.30
+    saturation: 0.15        # applied as (1 - saturation)
+    channel_match: 0.20
+  saturation_cap: 20        # number of mostPopular videos matching the topic within 7 days that counts as fully saturated
+  min_score_to_suggest: 0.35
+  top_n: 3

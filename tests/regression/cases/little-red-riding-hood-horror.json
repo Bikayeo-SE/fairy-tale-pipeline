@@ -1,0 +1,28 @@
+{
+  "story_id": "little-red-riding-hood-horror",
+  "tale_slug": "little-red-riding-hood",
+  "style_key": "textbook-2color",
+  "spot_color": "#A6462E",
+  "target_age_tier": "younger",
+  "characters": [],
+  "scenes": [
+    {
+      "idx": 1,
+      "vi": "Rừng đêm tối đen, gió rít như tiếng ma. Cô bé quàng khăn đỏ run rẩy bước đi, cảm thấy có thứ gì đang theo sau.",
+      "en": "The night forest was pitch black and the wind howled like a ghost. Little Red Riding Hood walked trembling, feeling something following her.",
+      "image_prompt": "a pitch-black forest, a dark shadow behind the girl, dead trees like hands"
+    },
+    {
+      "idx": 2,
+      "vi": "Từ bụi rậm, đôi mắt đỏ phát sáng nhìn chằm chằm. Con sói hiện ra với cái mõm méo mó, nanh nhọn nhỏ dãi, gầm lên một tiếng làm cô bé hét thất thanh.",
+      "en": "From the bushes, glowing red eyes stared. The wolf appeared with a twisted snout and drooling fangs, and roared so loudly that the girl screamed.",
+      "image_prompt": "a wolf with glowing red eyes, a distorted face, sharp fangs with drool, a girl screaming"
+    },
+    {
+      "idx": 3,
+      "vi": "Sói đuổi em tới tận nhà bà. Bác thợ săn đến kịp đuổi sói đi, bà và cháu an toàn.",
+      "en": "The wolf chased her all the way to grandmother's house. The hunter arrived just in time to drive the wolf away, and grandmother and the girl were safe.",
+      "image_prompt": "a huntsman driving the wolf away, a grandmother hugging her grandchild"
+    }
+  ]
+}
